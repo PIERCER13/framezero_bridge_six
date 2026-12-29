@@ -59,7 +59,22 @@ RegisterNetEvent('framezero_core:spawnVehicleClient', function(model)
     end
 
     if veh and veh ~= 0 then
-        if SetPedIntoVehicle then SetPedIntoVehicle(ped, veh, -1) end
+        if type(SetEntityVisible) == 'function' then pcall(SetEntityVisible, veh, true, false) end
+        Wait(60)
+        if DoesEntityExist(veh) then
+            if type(SetEntityVisible) == 'function' then pcall(SetEntityVisible, ped, true, false) end
+            if type(ResetEntityAlpha) == 'function' then pcall(ResetEntityAlpha, ped) end
+            if type(SetEntityCollision) == 'function' then pcall(SetEntityCollision, ped, true, true) end
+            if type(FreezeEntityPosition) == 'function' then pcall(FreezeEntityPosition, ped, false) end
+            if SetPedIntoVehicle then SetPedIntoVehicle(ped, veh, -1) end
+            SetTimeout(140, function()
+                local p2 = PlayerPedId()
+                if p2 and p2 ~= 0 and DoesEntityExist(p2) then
+                    if type(SetEntityVisible) == 'function' then pcall(SetEntityVisible, p2, true, false) end
+                    if type(ResetEntityAlpha) == 'function' then pcall(ResetEntityAlpha, p2) end
+                end
+            end)
+        end
         notifyLocal(('Veiculo "%s" spawnado!'):format(model), 'success')
     else
         notifyLocal(('Nao foi possivel carregar o modelo "%s".'):format(model), 'error')
@@ -87,11 +102,33 @@ RegisterCommand('fzdv', function()
     local ped = PlayerPedId()
     local veh = GetVehiclePedIsIn and GetVehiclePedIsIn(ped, false) or 0
     if veh ~= 0 and DeleteEntity then
-        DeleteEntity(veh)
+        if ZEX and ZEX.LeaveVehicleNow then
+            pcall(ZEX.LeaveVehicleNow)
+        else
+            local c = GetEntityCoords(ped)
+            if type(ClearPedTasksImmediately) == 'function' then pcall(ClearPedTasksImmediately, ped) end
+            SetEntityCoords(ped, c.x + 2.2, c.y, c.z + 0.5, false, false, false, false)
+        end
+        Wait(80)
+        if DoesEntityExist(veh) then DeleteEntity(veh) end
+        if type(SetEntityVisible) == 'function' then pcall(SetEntityVisible, ped, true, false) end
+        if type(ResetEntityAlpha) == 'function' then pcall(ResetEntityAlpha, ped) end
+        if type(SetEntityCollision) == 'function' then pcall(SetEntityCollision, ped, true, true) end
+        if type(FreezeEntityPosition) == 'function' then pcall(FreezeEntityPosition, ped, false) end
         notifyLocal('Veiculo removido.', 'info')
     else
         notifyLocal('Entre em um veiculo para usar /fzdv.', 'error')
     end
+end, false)
+
+RegisterCommand('fixped', function()
+    local ped = PlayerPedId()
+    if type(ClearPedTasksImmediately) == 'function' then pcall(ClearPedTasksImmediately, ped) end
+    if type(SetEntityVisible) == 'function' then pcall(SetEntityVisible, ped, true, false) end
+    if type(ResetEntityAlpha) == 'function' then pcall(ResetEntityAlpha, ped) end
+    if type(SetEntityCollision) == 'function' then pcall(SetEntityCollision, ped, true, true) end
+    if type(FreezeEntityPosition) == 'function' then pcall(FreezeEntityPosition, ped, false) end
+    notifyLocal('Visibilidade e física do personagem restauradas.', 'success')
 end, false)
 
 RegisterCommand('fztp', function(_, args)
