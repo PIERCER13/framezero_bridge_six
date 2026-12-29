@@ -2,7 +2,7 @@ local SixM, ZexM = ZexM or SixM, ZexM or SixM
 -- Framezero Unified Dev Helpers & Compat Layer (consolidado do antigo framezero_core)
 
 FZConfig = FZConfig or {
-    ServerName = 'Framezero Leonida RP',
+    ServerName = 'Framezero',
     DevMode = true,
     LogLicenseOnJoin = true,
     DefaultVehicle = 'phoenix',
