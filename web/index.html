@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Framezero Bridge</title>
   <link rel="stylesheet" href="css/style.css">
-<style>.fz-card{background:#111214f7;border:1px solid #ffffff22;border-radius:0}.fz-card .fz-brand,.fz-card h2{font:italic 900 23px Impact;color:white;text-transform:uppercase}.fz-card .fz-mark{display:none}.fz-card .fz-btn{border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);font:italic 16px Impact;text-transform:uppercase}.fz-card .fz-btn.gold,.fz-timer i{background:white;color:#111}</style></head>
+</head>
 <body>
 
   <div id="prompt" class="fz-card fz-modal hidden">
@@ -28,7 +28,12 @@
   </div>
 
   <div id="progress" class="fz-progress hidden">
-    <div class="fz-progress-label"><span class="fz-mark"></span><span id="progress-label"></span><span id="progress-pct">0%</span></div>
+    <div class="fz-progress-label">
+      <span class="fz-mark"></span>
+      <span id="progress-label"></span>
+      <span id="progress-pct">0%</span>
+      <span class="fz-prog-cancel"><kbd>ESC</kbd> CANCELAR</span>
+    </div>
     <div class="fz-progress-track"><i id="progress-bar"></i></div>
   </div>
 
