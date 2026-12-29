@@ -1,0 +1,180 @@
+---@meta
+--[[
+    FRAMEZERO BRIDGE - TIPOS LUALS / LUALS TYPES
+
+    [PT] Anotações de tipo LuaLS para a framezero_bridge. Adicione esta pasta a Lua.workspace.library no
+         VS Code.
+    [EN] LuaLS type annotations for framezero_bridge. Add this folder to Lua.workspace.library in VS
+         Code.
+]]
+
+---@class FramezeroUtils
+---@field FormatCurrency fun(amount: number, symbol?: string, sep?: string): string
+---@field CdnUrl fun(path: string, resource?: string): string|nil
+---@field GetGridCell fun(coords: vector3|table, cellSize?: number): string, number, number
+---@field GetNearbyCells fun(coords: vector3|table, cellSize?: number, radiusCells?: number): string[]
+---@field CreateCache fun(defaultTtlMs?: number): { get: fun(key: any): any, set: fun(key: any, value: any, ttlMs?: number): any, delete: fun(key: any), clear: fun() }
+---@field IsLocked fun(key: string): boolean
+---@field WithLock fun(key: string, fn: fun(): any): any, any
+
+---@class FramezeroAPI
+---@field RequireVersion fun(minVersion: string): boolean
+---@field OnSettings fun(keys: string|string[], cb: fun(newCfg: table, oldSnap: table), opts?: { immediate?: boolean }): boolean
+---@field SetSetting fun(key: string, value: any): boolean
+---@field Utils FramezeroUtils
+---@field Require fun(name: string): any
+---@field Info fun(): table
+-- Jogador & Permissões / Player & Permissions
+---@field GetPlayerId fun(src: number): string|nil
+---@field GetSource fun(id: string|number): number|nil
+---@field GetPlayers fun(): number[]
+---@field GetName fun(src: number): string|nil
+---@field GetGender fun(src?: number): "Male"|"Female"
+---@field IsPlayerDead fun(src?: number): boolean
+---@field HasPermission fun(src: number, perm: string): boolean
+---@field GetJob fun(src?: number): table|nil
+---@field SetJob fun(target: number|string, job: string, grade?: number): boolean
+---@field SetDuty fun(src: number, onDuty: boolean): boolean
+---@field IsBoss fun(src: number, jobName?: string): boolean
+-- Dinheiro & Inventário / Money & Inventory
+---@field GetMoney fun(src: number, account?: "cash"|"bank"|"dirty"): number
+---@field AddMoney fun(src: number, amount: number, account?: "cash"|"bank"|"dirty"): boolean
+---@field RemoveMoney fun(src: number, amount: number, account?: "cash"|"bank"|"dirty"): boolean
+---@field GetItemCount fun(src: number, item: string, metadata?: table): number
+---@field HasItem fun(src: number, item: string, amount?: number, metadata?: table): boolean
+---@field CanCarry fun(src: number, item: string, amount: number, metadata?: table): boolean
+---@field AddItem fun(src: number, item: string, amount: number, metadata?: table): boolean
+---@field RemoveItem fun(src: number, item: string, amount: number, metadata?: table, slot?: number): boolean
+---@field RegisterUsableItem fun(item: string, cb: fun(src: number, data?: any)): boolean
+---@field RegisterItems fun(items: table[]): boolean, string[]
+-- Shops server-authoritative
+---@field RegisterShop fun(id: string, def: table): boolean
+---@field OpenShop fun(src: number, id: string): boolean, string|nil
+---@field BuyFromShop fun(src: number, shopId: string, itemName: string, count: number, account?: "cash"|"bank"|"dirty"): boolean, string|nil
+-- Segurança / Security
+---@field DistanceCheck fun(src: number, coords: vector3|table, maxDistance: number, origin?: string): boolean, number|nil
+---@field RateLimit fun(src: number, key: string, limit: number, windowMs: number): boolean
+-- Veículos, Fuel & Props / Vehicles, Fuel & Props
+---@field GetFuel fun(veh: number): number
+---@field SetFuel fun(veh: number, amount: number): boolean
+---@field GetFuelName fun(): string
+---@field GetVehicleProps fun(veh: number): table|nil
+---@field SetVehicleProps fun(veh: number, props: table): boolean
+---@field SaveVehicleDeformation fun(veh: number): table
+---@field ApplyVehicleDeformation fun(veh: number, deformation: table): boolean
+---@field GiveVehicleKeys fun(targetOrPlate: number|string, plateOrVeh?: string|number): boolean
+---@field RemoveVehicleKeys fun(targetOrPlate: number|string, plate?: string): boolean
+---@field HasVehicleKeys fun(plate: string): boolean
+---@field LockVehicle fun(veh: number, locked: boolean): boolean
+-- Aparência, Clima, Médico / Appearance, Weather, Medical
+---@field GetAppearance fun(target?: number): table|nil
+---@field SetAppearance fun(data: table, ped?: number): boolean
+---@field SaveAppearance fun(src: number, data: table): boolean
+---@field SetWeather fun(weatherType: string, transition?: number): boolean
+---@field SetTime fun(hour: number, minute?: number): boolean
+---@field SetTimeFreeze fun(frozen: boolean): boolean
+---@field SetWeatherSync fun(enabled: boolean): boolean
+---@field SetLocalWeather fun(weatherType: string): boolean
+---@field SetLocalTime fun(hour: number, minute?: number): boolean
+---@field Heal fun(src: number, amount?: number): boolean
+---@field MedicalRevive fun(src: number): boolean
+---@field OnPlayerDeath fun(cb: fun(src: number, info: table)): boolean
+---@field OnPlayerRevive fun(cb: fun(src: number)): boolean
+-- UI
+---@field Notify fun(...): nil
+---@field ShowTextUI fun(text: string, opts?: table): boolean
+---@field HideTextUI fun(): boolean
+---@field ContextMenu fun(data: table): boolean
+---@field InputDialog fun(title: string, rows: table[], opts?: table): any[]|nil
+---@field AlertDialog fun(data: table): "confirm"|"cancel"
+---@field Progress fun(label: string, duration: number, opts?: table): boolean
+-- Mundo / Dev tools
+---@field AddBlipForCoords fun(coords: vector3|table, opts?: table): number
+---@field AddBlipForEntity fun(entity: number, opts?: table): number|nil
+---@field AddBlipForRadius fun(coords: vector3|table, radius: number, opts?: table): number
+---@field AddBlipForArea fun(coords: vector3|table, width: number, height: number, opts?: table): number
+---@field RemoveBlip fun(blip: number): nil
+---@field Raycast fun(distance?: number, flags?: number, ignoreEntity?: number): boolean, vector3, number, vector3
+---@field PlaceObject fun(model: string|number, opts?: table): { coords: vector3, heading: number, rotation: vector3 }|nil
+---@field CreateDuiSurface fun(url: string, width?: number, height?: number, txdName?: string, txnName?: string): { dui: any, txd: string, txn: string, destroy: fun() }
+-- Voz, Emotes, Som 3D & Menu Radial / Voice, Emotes, 3D Sound & Radial Menu
+---@field SetCallChannel fun(srcOrChannel: number, channel?: number): boolean
+---@field SetRadioChannel fun(srcOrChannel: number, channel?: number): boolean
+---@field GetVoiceRange fun(): number|nil
+---@field SetVoiceMute fun(srcOrMuted: number|boolean, muted?: boolean): boolean
+---@field PlayEmote fun(name: string): boolean
+---@field CancelEmote fun(): boolean
+---@field PlaySound3D fun(...): boolean
+---@field StopSound3D fun(id: string): boolean
+---@field PlaySoundWithin fun(coords: vector3|table, radius: number, soundName: string, volume?: number): boolean
+---@field AddRadialItem fun(id: string, item: table): boolean
+---@field RemoveRadialItem fun(id: string): boolean
+-- Helpers extras, Hooks & Cooldown / Extra helpers, Hooks & Cooldown
+---@field Hooks { Register: fun(name: string, cb: fun(...): any): boolean, Run: fun(name: string, ...): boolean }
+---@field Cooldown { Set: fun(key: string, durationMs: number), GetRemaining: fun(key: string): number, IsActive: fun(key: string): boolean, Clear: fun(key: string) }
+---@field GetCamDirection fun(): vector3
+---@field GetClosestEntity fun(poolName?: string, coords?: vector3, maxDistance?: number): number|nil, number|nil
+---@field GetClosestVehiclesInfo fun(coords?: vector3, radius?: number): table[]
+---@field ShowScaleformMessage fun(title: string, subtitle?: string, durationMs?: number): boolean
+---@field PlayCutscene fun(name: string, durationMs?: number): boolean
+---@field GetPedHeadshot fun(ped?: number, timeoutMs?: number): string|nil, number|nil
+---@field DrawKeyHints fun(hints: { key: string, label: string }[]): nil
+---@field CopyToClipboard fun(text: string): boolean
+-- Progressão & Preferências / Progression & Preferences
+---@field GetCoins fun(src: number): number
+---@field AddCoins fun(src: number, amount: number): boolean, number|nil
+---@field RemoveCoins fun(src: number, amount: number): boolean, number|nil
+---@field GetXP fun(src: number, skill?: string): number
+---@field GetLevel fun(src: number, skill?: string, xpPerLevel?: number): number, number
+---@field AddXP fun(src: number, amount: number, skill?: string): boolean, number|nil
+---@field GetPref fun(srcOrKey: number|string, keyOrDefault?: any, default?: any): any
+---@field SetPref fun(srcOrKey: number|string, keyOrValue: any, value?: any): boolean
+---@field DeletePref fun(key: string): boolean
+-- Cleanup, Closeup, Daily, Payout, Logger extras & Cron
+---@field TrackEntity fun(entity: number, res?: string): boolean
+---@field TrackBlip fun(blip: number, res?: string): boolean
+---@field ReleaseCleanup fun(res?: string): nil
+---@field StartCloseup fun(entity: number, opts?: table): boolean
+---@field StopCloseup fun(easeTime?: number): boolean
+---@field CanClaimDaily fun(src: number, key?: string, cooldownSeconds?: number): boolean, number
+---@field MarkDailyClaimed fun(src: number, key?: string): boolean
+---@field GivePayout fun(src: number, reward: table): boolean
+---@field LogFivemanage fun(event: string, message: string, metadata?: table): boolean
+---@field LogDatadog fun(event: string, message: string, tags?: string[]): boolean
+---@field LogLoki fun(event: string, message: string, labels?: table): boolean
+---@field Cron { Every: fun(seconds: number, cb: fun()): number|nil, At: fun(hour: number, minute: number, cb: fun()): number|nil, Cancel: fun(id: number): boolean }
+-- Licenças, BossMenu, Attach & Loot / Licenses, BossMenu, Attach & Loot
+---@field HasLicense fun(src: number, licenseType: string): boolean
+---@field AddLicense fun(src: number, licenseType: string): boolean
+---@field RemoveLicense fun(src: number, licenseType: string): boolean
+---@field OpenBossMenu fun(jobName?: string): boolean
+---@field AttachProp fun(ped?: number, model: string|number, bone?: number, pos?: vector3, rot?: vector3, opts?: table): number|nil, number|nil
+---@field DetachProp fun(id: number): boolean
+---@field ClearAttachedProps fun(): nil
+---@field GetVersion fun(): string
+---@field RollLoot fun(lootTable: table[], rolls?: number): { name: string, amount: number, metadata?: table }[]
+-- Migrations, persistência & Grupos (servidor) / Migrations, persistence & Groups (server)
+---@field ApplyMigration fun(name: string, statements: string|string[]): boolean
+---@field RegisterMigration fun(name: string, statements: string|string[], cb?: fun(ok: boolean)): boolean
+---@field FlushProgression fun(): boolean
+---@field IsProgressionPersistent fun(): boolean
+---@field GetPlayerGroup fun(src: number): any
+---@field GetGroupMembers fun(groupId: any): number[]
+---@field IsGroupLeader fun(src: number): boolean
+---@field NotifyGroup fun(src: number, payload: { title?: string, description: string, type?: string }): boolean
+---@field TriggerGroupEvent fun(eventName: string, src: number, ...): boolean
+---@field SetGroupJobStatus fun(src: number, status: { name: string, isDone: boolean, id?: string }[]): boolean
+-- Barras de tempo, Diálogo NPC & Ferramentas de dev (cliente) / Timer bars, NPC dialogue & Dev tools (client)
+---@field SetTimerBar fun(id: string, opts: { label?: string, text?: string, progress?: number, color?: number[] }): boolean
+---@field RemoveTimerBar fun(id: string): boolean
+---@field ClearTimerBars fun(): boolean
+---@field OpenDialogue fun(npc: number|nil, data: { name?: string, text?: string, options?: table[], closeup?: boolean, maxDistance?: number, timeout?: number }): boolean
+---@field CloseDialogue fun(): boolean
+---@field EditGizmo fun(entity: number, opts?: table): { coords: vector3, rotation: vector3 }|nil
+---@field StartZoneCreator fun(opts?: { height?: number }): { points: vector3[], minZ: number, maxZ: number, text: string }|nil
+---@field SpawnShell fun(model: string|number, coords: vector3, heading?: number): number|nil, number|nil
+---@field EnterShell fun(shell: number, offset?: vector3): boolean
+---@field RemoveShell fun(shell: number): boolean
+
+---@type FramezeroAPI
+framezero = framezero

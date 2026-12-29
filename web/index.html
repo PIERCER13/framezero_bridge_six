@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Framezero Bridge</title>
+  <link rel="stylesheet" href="css/style.css">
+<style>.fz-card{background:#111214f7;border:1px solid #ffffff22;border-radius:0}.fz-card .fz-brand,.fz-card h2{font:italic 900 23px Impact;color:white;text-transform:uppercase}.fz-card .fz-mark{display:none}.fz-card .fz-btn{border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);font:italic 16px Impact;text-transform:uppercase}.fz-card .fz-btn.gold,.fz-timer i{background:white;color:#111}</style></head>
+<body>
+
+  <div id="prompt" class="fz-card fz-modal hidden">
+    <div class="fz-brand"><span class="fz-mark"></span>FRAMEZERO</div>
+    <h2 id="prompt-title"></h2>
+    <input id="prompt-input" type="text" maxlength="255" autocomplete="off">
+    <div class="fz-actions">
+      <button id="prompt-cancel" class="fz-btn ghost"></button>
+      <button id="prompt-confirm" class="fz-btn gold"></button>
+    </div>
+  </div>
+
+  <div id="request" class="fz-card fz-request hidden">
+    <div class="fz-brand"><span class="fz-mark"></span><span id="request-title"></span></div>
+    <p id="request-message"></p>
+    <div class="fz-keys">
+      <span><kbd id="key-accept"></kbd> <b id="label-accept"></b></span>
+      <span><kbd id="key-decline"></kbd> <b id="label-decline"></b></span>
+    </div>
+    <div class="fz-timer"><i id="request-bar"></i></div>
+  </div>
+
+  <div id="progress" class="fz-progress hidden">
+    <div class="fz-progress-label"><span class="fz-mark"></span><span id="progress-label"></span><span id="progress-pct">0%</span></div>
+    <div class="fz-progress-track"><i id="progress-bar"></i></div>
+  </div>
+
+  <div id="text" class="fz-text hidden"></div>
+
+  <div id="notify" class="fz-notify"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

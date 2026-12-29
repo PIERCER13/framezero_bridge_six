@@ -1,0 +1,12 @@
+{
+  "name": "framezero_bridge",
+  "title": "Framezero Bridge Multi-Platform GTA VI",
+  "version": "2.1.0",
+  "kind": "server",
+  "summary": "Unified multi-platform bridge for ZexM (ZEX), VI:MP 0.4+, AmericasM 6.4 (ASX) and FasterMP (XEL), plus Leonida Data (112 landmarks, 45 weathers, 6 hospitals) and Unified FZ UI/Tutorial Kit.",
+  "authors": ["Framezero"],
+  "license": "Proprietary",
+  "minVimp": "0.3.6-beta.4",
+  "dependencies": [],
+  "tags": ["bridge", "framework", "zexm", "vimp", "americasm", "asx", "leonida", "ui"]
+}
