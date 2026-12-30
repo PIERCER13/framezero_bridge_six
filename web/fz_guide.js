@@ -502,7 +502,7 @@
       visibleSel: '#sh-root:not([hidden])',
       hints: [['/SHIELD', 'PAINEL'], ['ESC', 'FECHAR']],
       steps: [
-        { title: 'CENTRAL ANTI-MODMENU & ANTI-VISE', text: 'Monitore alertas ao vivo, Risk Score, Heartbeat anti-stop, 14 sensores independentes e banimentos persistentes.', target: '.sh-nav' },
+        { title: 'CENTRAL ANTI-CHEAT & ANTI-MODMENU', text: 'Monitore alertas ao vivo, Risk Score, Heartbeat anti-stop, 14 sensores independentes e banimentos persistentes.', target: '.sh-nav' },
         { title: 'MODOS & LOCKDOWN (PÂNICO)', text: 'Alterne entre LOG, REVERT, KICK e BAN em 1 clique ou ative o Modo Pânico para travar spawn de entidades e explosões imediatamente.', target: '.sh-modes' },
       ],
     },
