@@ -1699,6 +1699,91 @@ API.TriggerGroupEvent = function(eventName, src, ...)
 end
 API.SetGroupJobStatus = function(src, status) return framezero.Groups and framezero.Groups.SetJobStatus(src, status) or false end
 
+-- Nativas oficiais ZexM 0.4.7.1+ (com fallback seguro multiplataforma)
+function API.AllowTeleport(src, x, y, z, durationMs)
+    src = tonumber(src)
+    if not src or src <= 0 then return false end
+    local granted = false
+    if framezero.Anticheat and framezero.Anticheat.AllowTeleport then
+        pcall(framezero.Anticheat.AllowTeleport, src)
+        granted = true
+    end
+    if framezero.IsStarted("framezero_shield") then
+        local sec = math.max(5, math.ceil((tonumber(durationMs) or 10000) / 1000))
+        if pcall(function() exports.framezero_shield:AllowTemporary(src, sec, "teleport") end) then
+            granted = true
+        end
+    end
+    if type(ZexM) == "table" and type(ZexM.AllowPlayerTeleport) == "function" and tonumber(x) and tonumber(y) and tonumber(z) then
+        if pcall(ZexM.AllowPlayerTeleport, src, x + 0.0, y + 0.0, z + 0.0) then
+            granted = true
+        end
+    end
+    return granted
+end
+
+function API.TeleportPlayer(src, x, y, z, heading)
+    src = tonumber(src)
+    if not src or not GetPlayerName(src) or not tonumber(x) or not tonumber(y) or not tonumber(z) then return false end
+    API.AllowTeleport(src, x, y, z, 10000)
+    if type(ZexM) == "table" and type(ZexM.TeleportPlayer) == "function" then
+        local ok = pcall(ZexM.TeleportPlayer, src, x + 0.0, y + 0.0, z + 0.0)
+        if ok then return true end
+    end
+    local ped = type(GetPlayerPed) == "function" and GetPlayerPed(src) or 0
+    if ped and ped ~= 0 and type(SetEntityCoords) == "function" then
+        pcall(SetEntityCoords, ped, x + 0.0, y + 0.0, z + 0.0, false, false, false, false)
+        if tonumber(heading) and type(SetEntityHeading) == "function" then
+            pcall(SetEntityHeading, ped, heading + 0.0)
+        end
+        return true
+    end
+    return false
+end
+
+function API.IsHost(src)
+    src = tonumber(src)
+    if not src or src <= 0 then return false end
+    if type(ZexM) == "table" and type(ZexM.IsHost) == "function" then
+        local ok, res = pcall(ZexM.IsHost, src)
+        if ok and type(res) == "boolean" then return res end
+    end
+    return false
+end
+
+function API.RepairVehicle(netVehId)
+    local id = tonumber(netVehId)
+    if not id or id <= 0 then return false end
+    if type(ZexM) == "table" and type(ZexM.RepairVehicle) == "function" then
+        local ok, res = pcall(ZexM.RepairVehicle, math.floor(id))
+        if ok and res ~= false then return true end
+    end
+    return false
+end
+
+function API.SetVehicleSpeedMultiplier(netVehId, mult)
+    local id = tonumber(netVehId)
+    local m = tonumber(mult)
+    if not id or id <= 0 or not m then return false end
+    m = math.max(0.25, math.min(2.5, m))
+    if type(ZexM) == "table" and type(ZexM.SetVehicleSpeedMultiplier) == "function" then
+        local ok = pcall(ZexM.SetVehicleSpeedMultiplier, math.floor(id), m)
+        return ok == true
+    end
+    return false
+end
+
+function API.SetVehicleDoor(netVehId, doorIndex, open)
+    local id = tonumber(netVehId)
+    local door = tonumber(doorIndex)
+    if not id or id <= 0 or not door then return false end
+    if type(ZexM) == "table" and type(ZexM.SetVehicleDoor) == "function" then
+        local ok = pcall(ZexM.SetVehicleDoor, math.floor(id), math.floor(door), open == true)
+        return ok == true
+    end
+    return false
+end
+
 function API.Info()
     return {
         version = framezero.Version,
