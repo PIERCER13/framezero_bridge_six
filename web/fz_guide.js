@@ -272,6 +272,7 @@
     framezero_pause: {
       name: 'MENU DE PAUSA & CONFIGURAÇÕES (ESC)',
       visibleSel: '#pauseRoot:not([hidden])',
+      noDock: true,
       hints: [['Q/E', 'ABAS'], ['ESC', 'CONTINUAR']],
       steps: [
         { title: 'MAPA AO VIVO DE LEONIDA', text: 'Veja sua posição atual em tempo real, clique em qualquer lugar do mapa ou em um ponto da lista para marcar GPS instantaneamente.', target: '#pzMapStage' },
@@ -662,11 +663,11 @@
   if (PASSIVE_RESOURCES.has(resName)) return;
 
   const GUIDE_UI_I18N = {
-    en: { how: 'HOW IT WORKS', exit: 'EXIT', back: 'BACK', next: 'NEXT', gotit: 'GOT IT', of: 'OF', fallbackTitle: 'HOW TO USE THIS INTERFACE', fallbackText: 'Navigate with mouse or keyboard. Press ESC to close and return to the game.', helpKey: 'Help', closeKey: 'Close' },
-    pt: { how: 'COMO FUNCIONA', exit: 'SAIR', back: 'VOLTAR', next: 'PRÓXIMO', gotit: 'ENTENDI', of: 'DE', fallbackTitle: 'COMO USAR ESTA INTERFACE', fallbackText: 'Navegue com o mouse ou teclado. Pressione ESC para fechar e voltar ao jogo.', helpKey: 'Ajuda', closeKey: 'Fechar' },
-    pl: { how: 'JAK TO DZIAŁA', exit: 'WYJDŹ', back: 'WSTECZ', next: 'DALEJ', gotit: 'ROZUMIEM', of: 'Z', fallbackTitle: 'JAK KORZYSTAĆ Z INTERFEJSU', fallbackText: 'Nawiguj myszą lub klawiaturą. Naciśnij ESC, aby zamknąć i wrócić do gry.', helpKey: 'Pomoc', closeKey: 'Zamknij' },
-    fr: { how: 'COMMENT ÇA MARCHE', exit: 'QUITTER', back: 'RETOUR', next: 'SUIVANT', gotit: 'COMPRIS', of: 'SUR', fallbackTitle: 'UTILISER CETTE INTERFACE', fallbackText: 'Naviguez à la souris ou au clavier. Appuyez sur ÉCHAP pour fermer et revenir en jeu.', helpKey: 'Aide', closeKey: 'Fermer' },
-    es: { how: 'CÓMO FUNCIONA', exit: 'SALIR', back: 'ATRÁS', next: 'SIGUIENTE', gotit: 'ENTENDIDO', of: 'DE', fallbackTitle: 'CÓMO USAR ESTA INTERFAZ', fallbackText: 'Navega con el ratón o el teclado. Pulsa ESC para cerrar y volver al juego.', helpKey: 'Ayuda', closeKey: 'Cerrar' },
+    en: { how: 'HELP', exit: 'EXIT', back: 'BACK', next: 'NEXT', gotit: 'GOT IT', of: 'OF', fallbackTitle: 'HOW TO USE THIS INTERFACE', fallbackText: 'Navigate with mouse or keyboard. Press ESC to close and return to the game.', helpKey: 'Help', closeKey: 'Close' },
+    pt: { how: 'AJUDA', exit: 'SAIR', back: 'VOLTAR', next: 'PRÓXIMO', gotit: 'ENTENDI', of: 'DE', fallbackTitle: 'COMO USAR ESTA INTERFACE', fallbackText: 'Navegue com o mouse ou teclado. Pressione ESC para fechar e voltar ao jogo.', helpKey: 'Ajuda', closeKey: 'Fechar' },
+    pl: { how: 'POMOC', exit: 'WYJDŹ', back: 'WSTECZ', next: 'DALEJ', gotit: 'ROZUMIEM', of: 'Z', fallbackTitle: 'JAK KORZYSTAĆ Z INTERFEJSU', fallbackText: 'Nawiguj myszą lub klawiaturą. Naciśnij ESC, aby zamknąć i wrócić do gry.', helpKey: 'Pomoc', closeKey: 'Zamknij' },
+    fr: { how: 'AIDE', exit: 'QUITTER', back: 'RETOUR', next: 'SUIVANT', gotit: 'COMPRIS', of: 'SUR', fallbackTitle: 'UTILISER CETTE INTERFACE', fallbackText: 'Naviguez à la souris ou au clavier. Appuyez sur ÉCHAP pour fermer et revenir en jeu.', helpKey: 'Aide', closeKey: 'Fermer' },
+    es: { how: 'AYUDA', exit: 'SALIR', back: 'ATRÁS', next: 'SIGUIENTE', gotit: 'ENTENDIDO', of: 'DE', fallbackTitle: 'CÓMO USAR ESTA INTERFAZ', fallbackText: 'Navega con el ratón o el teclado. Pulsa ESC para cerrar y volver al juego.', helpKey: 'Ayuda', closeKey: 'Cerrar' },
   };
   const GUIDE_LANG_ALIAS = { en: 'en', 'en-us': 'en', pt: 'pt', 'pt-br': 'pt', ptbr: 'pt', pl: 'pl', fr: 'fr', es: 'es' };
   let activeLang = GUIDE_LANG_ALIAS[String(window.FRAMEZERO_LOCALE || (typeof localStorage !== 'undefined' && localStorage.getItem('framezero_locale')) || document.documentElement.lang || 'pt').toLowerCase()] || 'pt';
@@ -681,28 +682,8 @@
     ],
   };
 
-  // Dock inferior direito unificado: [F1] COMO FUNCIONA | [ATALHOS...]
-  const dock = document.createElement('div');
-  dock.id = 'fz-guide-dock';
-  dock.hidden = true;
-
-  const helpBtn = document.createElement('button');
-  helpBtn.id = 'fz-guide-btn';
-  helpBtn.type = 'button';
-  helpBtn.innerHTML = `<kbd>F1</kbd><span id="fz-guide-btn-lbl">${uiStr().how}</span>`;
-
-  const hintsBar = document.createElement('div');
-  hintsBar.id = 'fz-guide-hints';
-  if (Array.isArray(guide.hints) && guide.hints.length) {
-    hintsBar.innerHTML = guide.hints.map(([k, lbl]) => {
-      const kbds = String(k).split('/').map(p => `<kbd>${p}</kbd>`).join('');
-      return `<span class="fz-h-item">${kbds}<span>${lbl}</span></span>`;
-    }).join('<span class="fz-h-sep">/</span>');
-  }
-
-  dock.appendChild(helpBtn);
-  dock.appendChild(hintsBar);
-
+  // Sem dock flutuante da bridge: cada interface renderiza sua propria barra de atalhos/ajuda.
+  // A bridge fornece apenas o modal guiado (#fz-guide-overlay) acionado por F1 ou [data-fz-help].
   const overlay = document.createElement('div');
   overlay.id = 'fz-guide-overlay';
   overlay.hidden = true;
@@ -734,7 +715,6 @@
     activeLang = norm;
     try { localStorage.setItem('framezero_locale', norm); } catch {}
     const u = uiStr();
-    const bLbl = helpBtn.querySelector('#fz-guide-btn-lbl'); if (bLbl) bLbl.textContent = u.how;
     const kLbl = overlay.querySelector('#fz-g-kicker'); if (kLbl) kLbl.textContent = `${u.how} · ${guide.name}`;
     const cLbl = overlay.querySelector('#fz-g-close-lbl'); if (cLbl) cLbl.textContent = u.exit;
     const pLbl = overlay.querySelector('#fz-g-prev-lbl'); if (pLbl) pLbl.textContent = u.back;
@@ -743,7 +723,6 @@
 
   function mount() {
     if (!document.body) return;
-    document.body.appendChild(dock);
     document.body.appendChild(overlay);
     syncVisibility();
   }
@@ -770,8 +749,6 @@
   let lastVisState = false;
   function syncVisibility() {
     const vis = isUiVisible();
-    document.querySelectorAll('.fz-help').forEach((old) => { old.style.display = 'none'; });
-    dock.hidden = !vis;
     if (vis && !lastVisState) {
       try { window.focus(); } catch {}
     }
@@ -881,7 +858,13 @@
     if (stepIdx > 0) { stepIdx--; renderStep(); }
   }
 
-  helpBtn.addEventListener('click', (e) => { e.stopPropagation(); isOpen ? closeTutorial() : openTutorial(); });
+  document.addEventListener('click', (e) => {
+    const trigger = e.target && e.target.closest && e.target.closest('[data-fz-help]');
+    if (trigger) {
+      e.stopPropagation();
+      isOpen ? closeTutorial() : openTutorial();
+    }
+  });
   overlay.addEventListener('click', (e) => {
     if (e.target.closest('#fz-g-close') || e.target.id === 'fz-guide-backdrop') return closeTutorial();
     if (e.target.closest('#fz-g-next')) return nextStep();
