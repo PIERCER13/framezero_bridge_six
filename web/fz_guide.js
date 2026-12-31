@@ -645,6 +645,15 @@
         { title: 'RAIO, EMPREGO & SINCRONIZAÇÃO', text: 'Adicione zona de raio no mapa, restrinja por emprego ou importe os Presets reais de Leonida. Tudo salva em JSON e sincroniza ao vivo para todos.', target: '.bm-left' },
       ],
     },
+    framezero_fps: {
+      name: 'OTIMIZADOR DE FPS',
+      visibleSel: '#fpsRoot:not([hidden])',
+      hints: [['Q/E', 'ABAS'], ['/FPS', 'ABRIR'], ['ESC', 'FECHAR']],
+      steps: [
+        { title: 'PERFIS & AUTO-BOOST DINÂMICO', text: 'Escolha entre 5 perfis (Ultra a Ultra Performance) e ative a Meta de FPS para o script ajustar LOD e luzes automaticamente nas áreas mais pesadas.', target: '#profileGrid' },
+        { title: 'AJUSTE FINO, LIMPEZA & MONITOR HUD', text: 'Personalize LOD, sombras, densidade local e limpe cache/partículas em 1 clique. Ative o mini-monitor discreto em /fpshud.', target: '.fp-telemetry' },
+      ],
+    },
     framezero_template: {
       name: 'PAINEL FRAMEZERO',
       visibleSel: '#fz:not([hidden]), #app:not([hidden])',
