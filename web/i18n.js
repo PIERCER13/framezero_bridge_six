@@ -27,11 +27,11 @@
 
   const listeners = new Set();
   const COMMON = {
-    en: { how: 'HOW IT WORKS', close: 'CLOSE', exit: 'EXIT', back: 'BACK', next: 'NEXT', gotit: 'GOT IT', of: 'OF', search: 'Search...', confirm: 'CONFIRM', cancel: 'CANCEL', save: 'SAVE', buy: 'BUY', open: 'OPEN' },
-    pt: { how: 'COMO FUNCIONA', close: 'FECHAR', exit: 'SAIR', back: 'VOLTAR', next: 'PRÓXIMO', gotit: 'ENTENDI', of: 'DE', search: 'Buscar...', confirm: 'CONFIRMAR', cancel: 'CANCELAR', save: 'SALVAR', buy: 'COMPRAR', open: 'ABRIR' },
-    pl: { how: 'JAK TO DZIAŁA', close: 'ZAMKNIJ', exit: 'WYJDŹ', back: 'WSTECZ', next: 'DALEJ', gotit: 'ROZUMIEM', of: 'Z', search: 'Szukaj...', confirm: 'POTWIERDŹ', cancel: 'ANULUJ', save: 'ZAPISZ', buy: 'KUP', open: 'OTWÓRZ' },
-    fr: { how: 'COMMENT ÇA MARCHE', close: 'FERMER', exit: 'QUITTER', back: 'RETOUR', next: 'SUIVANT', gotit: 'COMPRIS', of: 'SUR', search: 'Rechercher...', confirm: 'CONFIRMER', cancel: 'ANNULER', save: 'ENREGISTRER', buy: 'ACHETER', open: 'OUVRIR' },
-    es: { how: 'CÓMO FUNCIONA', close: 'CERRAR', exit: 'SALIR', back: 'ATRÁS', next: 'SIGUIENTE', gotit: 'ENTENDIDO', of: 'DE', search: 'Buscar...', confirm: 'CONFIRMAR', cancel: 'CANCELAR', save: 'GUARDAR', buy: 'COMPRAR', open: 'ABRIR' },
+    en: { how: 'HELP', close: 'CLOSE', exit: 'EXIT', back: 'BACK', next: 'NEXT', gotit: 'GOT IT', of: 'OF', search: 'Search...', confirm: 'CONFIRM', cancel: 'CANCEL', save: 'SAVE', buy: 'BUY', open: 'OPEN' },
+    pt: { how: 'AJUDA', close: 'FECHAR', exit: 'SAIR', back: 'VOLTAR', next: 'PRÓXIMO', gotit: 'ENTENDI', of: 'DE', search: 'Buscar...', confirm: 'CONFIRMAR', cancel: 'CANCELAR', save: 'SALVAR', buy: 'COMPRAR', open: 'ABRIR' },
+    pl: { how: 'POMOC', close: 'ZAMKNIJ', exit: 'WYJDŹ', back: 'WSTECZ', next: 'DALEJ', gotit: 'ROZUMIEM', of: 'Z', search: 'Szukaj...', confirm: 'POTWIERDŹ', cancel: 'ANULUJ', save: 'ZAPISZ', buy: 'KUP', open: 'OTWÓRZ' },
+    fr: { how: 'AIDE', close: 'FERMER', exit: 'QUITTER', back: 'RETOUR', next: 'SUIVANT', gotit: 'COMPRIS', of: 'SUR', search: 'Rechercher...', confirm: 'CONFIRMER', cancel: 'ANNULER', save: 'ENREGISTRER', buy: 'ACHETER', open: 'OUVRIR' },
+    es: { how: 'AYUDA', close: 'CERRAR', exit: 'SALIR', back: 'ATRÁS', next: 'SIGUIENTE', gotit: 'ENTENDIDO', of: 'DE', search: 'Buscar...', confirm: 'CONFIRMAR', cancel: 'CANCELAR', save: 'GUARDAR', buy: 'COMPRAR', open: 'ABRIR' },
   };
 
   const api = {
