@@ -107,6 +107,9 @@ end
 
 if not registerSdPhoneAdapters() then
     CreateThread(function()
-        while not registerSdPhoneAdapters() do Wait(0) end
+        for _ = 1, 20 do
+            Wait(1000)
+            if registerSdPhoneAdapters() then return end
+        end
     end)
 end
