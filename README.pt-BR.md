@@ -14,14 +14,14 @@ ZexM (`zexframework`) · AmericasM 6.4 (`asx-core`) · VI:MP 0.4+ · FasterMP/XE
 
 ## O que faz
 
-Todos os scripts da Framezero conversam com o servidor por meio de uma única API, sem prender você a uma framework ou plataforma específica. Também inclui 112 coordenadas reais de Leonida, 6 hospitais nomeados, 45 climas oficiais do GTA VI, ícones oficiais de UI e o sistema unificado [F1] Como Funciona.
+Todos os scripts da Framezero conversam com o servidor por meio de uma única API, sem prender você a uma framework ou plataforma específica. Também inclui 112 coordenadas reais de Leonida, 6 hospitais nomeados, 45 climas oficiais do GTA VI, ícones oficiais de UI e o sistema unificado [F1] Ajuda.
 
 | Área | O que você recebe |
 |---|---|
 | **Detecção multi-plataforma** | Detecta automaticamente ZexM (zexframework), AmericasM 6.4 (asx-core), VI:MP 0.4+, FasterMP/XEL e Standalone |
 | **Economia e Empregos Unificados** | API única para dinheiro, banco, itens, inventário, empregos, permissões e veículos |
 | **Base Real de Leonida** | 112 pontos reais de Leonida, 6 hospitais nomeados e 45 climas oficiais via exports |
-| **Kit Visual Unificado** | Guia interativo [F1] COMO FUNCIONA  e 24 ícones oficiais do GTA VI |
+| **Kit Visual Unificado** | Guia interativo [F1] AJUDA e 24 ícones oficiais do GTA VI |
 | **Zero configuração** | Funciona automaticamente na instalação — altere apenas se quiser forçar um adaptador |
 | **Idiomas** | Inglês (`en`), Português (`pt`), Polonês (`pl`), Francês (`fr`) e Espanhol (`es`) sincronizados via `framezero_bridge` |
 
