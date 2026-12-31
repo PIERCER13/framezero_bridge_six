@@ -142,10 +142,26 @@ label:focus-within,
   outline-offset: 0 !important;
 }
 
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.24); }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.52); }
+/* Scrollbar global UI/UX Framezero (sem setas nativas do SO; Chromium 121+ requer scrollbar-width:auto para ativar ::-webkit-scrollbar) */
+*:not(#categoryRail):not(.grid) {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+::-webkit-scrollbar { width: 4px !important; height: 4px !important; }
+::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05) !important; border-radius: 0 !important; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.34) !important; border-radius: 0 !important; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.78) !important; }
+::-webkit-scrollbar-thumb:active { background: #ffffff !important; }
+::-webkit-scrollbar-corner { background: transparent !important; }
+
+/* Garante que qualquer modal <dialog> aberto fique sempre centralizado na tela */
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+}
 
 /* Icones oficiais GTA VI (framezero_bridge/web/icons/*.png) — branco puro no escuro, preto puro no branco */
 .fz-ic {
