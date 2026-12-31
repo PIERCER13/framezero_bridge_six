@@ -14,14 +14,14 @@ ZexM (`zexframework`) · AmericasM 6.4 (`asx-core`) · VI:MP 0.4+ · FasterMP/XE
 
 ## What it does
 
-Every Framezero resource communicates with your server through one single API instead of locking into a specific framework or multiplayer client. Also bundles 112 verified Leonida landmarks, 6 named hospitals, 45 official GTA VI weathers, official GTA VI UI icons and the shared [F1] How It Works guide system.
+Every Framezero resource communicates with your server through one single API instead of locking into a specific framework or multiplayer client. Also bundles 112 verified Leonida landmarks, 6 named hospitals, 45 official GTA VI weathers, official GTA VI UI icons and the shared [F1] Help guide system.
 
 | Area | What you get |
 |---|---|
 | **Multi-platform detection** | Auto-detects ZexM (zexframework), AmericasM 6.4 (asx-core), VI:MP 0.4+, FasterMP/XEL and Standalone |
 | **Unified Economy & Jobs** | Single API for cash, bank, items, inventory, jobs, permissions and vehicles |
 | **Leonida World Data** | 112 real Leonida landmarks, 6 hospitals and 45 verified GTA VI weathers via exports |
-| **Unified UI Kit** | Shared [F1] COMO FUNCIONA interactive guide  and 24 GTA VI HUD icons |
+| **Unified UI Kit** | Shared [F1] HELP interactive guide and 24 GTA VI HUD icons |
 | **Zero config** | Works out of the box with automatic detection — override only when needed |
 | **Languages** | English (`en`), Portuguese (`pt`), Polish (`pl`), French (`fr`) and Spanish (`es`) synced via `framezero_bridge` |
 
