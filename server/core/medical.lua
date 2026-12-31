@@ -37,6 +37,11 @@ function framezero.Medical.Revive(src)
     local ok = false
     if res == "framezero_death" or framezero.IsStarted("zexframework") then
         ok = pcall(function() exports.zexframework:Revive(src, nil, 200) end)
+        if not ok and type(ZexM) == "table" and type(ZexM.RevivePlayer) == "function" then
+            ok = pcall(ZexM.RevivePlayer, src)
+        end
+    elseif type(ZexM) == "table" and type(ZexM.RevivePlayer) == "function" then
+        ok = pcall(ZexM.RevivePlayer, src)
     elseif res == "qbx_medical" then
         ok = pcall(function() exports.qbx_medical:Revive(src) end)
     elseif res == "wasabi_ambulance" then
