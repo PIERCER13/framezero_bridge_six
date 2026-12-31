@@ -172,7 +172,9 @@ files {
     "web/js/app.js",
     "web/fz_guide.css",
     "web/fz_guide.js",
+    "web/fz_remaster_v2.css",
     "web/i18n.js",
     "web/icons/*.png",
     "web/fonts/*.ttf",
+    "web/fonts/*.woff2",
 }

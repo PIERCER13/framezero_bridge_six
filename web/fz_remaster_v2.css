@@ -1,0 +1,1002 @@
+/* ============================================================================
+   FRAMEZERO UI/UX REMASTER V2 — MASTER DESIGN SYSTEM (ALL 52 INTERFACES)
+   Baseado no estudo oficial Preview-Framezero V2 (Remaster):
+   - Tipografia: Barlow Condensed Black Italic (FZTitle/FZ) + Inter tabular-nums
+   - Paleta: Branco puro (#f5f6fa) sobre grafite/preto profundo + chanfros
+   - Correções globais: [hidden], foco acessível, scrollbars, modais, contraste
+   ============================================================================ */
+
+@font-face {
+  font-family: 'FZTitle';
+  src: url('./fonts/BarlowCondensed-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FZ';
+  src: url('./fonts/BarlowCondensed-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/Inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fz-v2-card: linear-gradient(126deg, rgba(25, 28, 35, 0.96), rgba(13, 15, 20, 0.97) 72%);
+  --fz-v2-sub: rgba(255, 255, 255, 0.04);
+  --fz-v2-border: rgba(255, 255, 255, 0.16);
+  --fz-v2-border-soft: rgba(255, 255, 255, 0.08);
+  --fz-v2-top: 2px solid rgba(255, 255, 255, 0.84);
+  --fz-v2-shadow: 0 18px 50px rgba(5, 7, 12, 0.45), 0 2px 10px rgba(5, 7, 12, 0.35);
+  --fz-v2-active-bg: #f5f6fa;
+  --fz-v2-active-fg: #101218;
+  --fz-v2-quiet: #cad0dd;
+  --fz-v2-cut: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+
+/* ==================== CORREÇÕES GLOBAIS ANTI-BUG ==================== */
+[hidden] {
+  display: none !important;
+}
+
+html[data-fz-v2],
+html[data-fz-v2] body {
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-fz-v2] input::placeholder,
+html[data-fz-v2] textarea::placeholder {
+  color: #a5acba;
+  opacity: 1;
+}
+
+html[data-fz-v2] *:focus {
+  outline: none;
+}
+
+html[data-fz-v2] button:focus-visible,
+html[data-fz-v2] input:focus-visible,
+html[data-fz-v2] select:focus-visible,
+html[data-fz-v2] textarea:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+html[data-fz-v2] ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+html[data-fz-v2] ::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html[data-fz-v2] ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-fz-v2] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 2px;
+}
+html[data-fz-v2] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+html[data-fz-v2] dialog {
+  margin: auto !important;
+  position: fixed;
+  inset: 0;
+}
+html[data-fz-v2] dialog::backdrop {
+  background: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* ==================== SUPERFÍCIES PADRÃO V2 (CARDS E SHELLS) ==================== */
+html[data-fz-v2] :is(
+  #bkPanel, .cr-box, .ch-box, .gas-card, .hs-panel, .jl-card, .mk-shell,
+  #rd-root, .rev-pane, .sh-left, .sh-cart, .so-card, #outfitsPanel,
+  #settingsModal .box, #panel, #prompt, #fz-guide-card, .cameraPanel,
+  .jewPanel, #jHero, .emPane, #win, #adForm, .ad-prev-box, .fp-shell,
+  .fz-adm-shell, .mp-drawer, .bm-shell, .cs-shell, .em-shell, .ev-shell,
+  .fr-shell, .hs-shell, .jc-shell, .jb-shell, .rc-shell, .m-shell, .sh-shell
+) {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+
+/* ==================== SHELLS CENTRALIZADAS (11 RECURSOS) ==================== */
+html[data-fz-v2] :is(.cs-head,.em-head,.ev-head,.fr-head,.hs-head,.jc-head,.jb-head,.rc-head,.bm-head,.m-head,.sh-head) {
+  min-height: 53px;
+  padding: 12px 18px;
+  background: rgba(11, 13, 18, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+html[data-fz-v2] :is(.cs-body,.em-body,.ev-body,.fr-body,.hs-body,.jc-body,.jb-body,.rc-body,.bm-body,.m-body,.sh-body) {
+  padding: 16px;
+  gap: 14px;
+}
+html[data-fz-v2] :is(
+  .cs-box,.cs-card,.cs-board,.em-box,.em-card,.ev-box,.ev-card,.fr-box,.fr-card,
+  .hs-box,.hs-card,.jc-box,.jc-card,.jb-box,.jb-card,.jb-side,.rc-box,.rc-card,.rc-board,
+  .bm-box,.bm-card,.m-box,.m-card,.sh-box,.sh-card
+) {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 4px;
+  box-shadow: none;
+}
+html[data-fz-v2] :is(.cs-row,.em-row,.ev-row,.ev-item,.fr-row,.hs-row,.jc-row,.jb-row,.rc-row,.bm-row,.m-row,.sh-row,.row-card) {
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-fz-v2] :is(.cs-card,.em-card,.ev-card,.fr-card,.hs-card,.jc-card,.jb-card,.rc-card,.bm-card,.m-card,.sh-card):is(.active,.on) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 3px 0 #ffffff;
+}
+html[data-fz-v2] :is(.cs-btn,.em-btn,.ev-btn,.fr-btn,.hs-btn,.jc-btn,.jb-btn,.rc-btn,.bm-btn,.m-btn,.sh-btn) {
+  min-height: 34px;
+  font-size: 15px;
+  border-radius: 3px;
+}
+html[data-fz-v2] :is(.cs-btn,.em-btn,.ev-btn,.fr-btn,.hs-btn,.jc-btn,.jb-btn,.rc-btn,.bm-btn,.m-btn,.sh-btn).primary {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  border-color: var(--fz-v2-active-bg);
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2] :is(.cs-btn,.em-btn,.ev-btn,.fr-btn,.hs-btn,.jc-btn,.jb-btn,.rc-btn,.bm-btn,.m-btn,.sh-btn).sec {
+  background: #2b2f3a;
+  color: #f3f5fa;
+}
+html[data-fz-v2] :is(.cs-btn,.em-btn,.ev-btn,.fr-btn,.hs-btn,.jc-btn,.jb-btn,.rc-btn,.bm-btn,.m-btn,.sh-btn).red {
+  background: #9d3546;
+  color: #ffffff;
+}
+html[data-fz-v2] :is(.cs-kicker,.em-kicker,.ev-kicker,.fr-kicker,.hs-kicker,.jc-kicker,.jb-kicker,.rc-kicker,.bm-kicker,.m-kicker,.sh-kicker,
+  .cs-meta,.em-meta,.ev-meta,.fr-meta,.hs-meta,.jc-meta,.jb-meta,.rc-meta,.bm-meta,.m-meta,.sh-meta,
+  .cs-desc,.em-desc,.ev-desc,.fr-desc,.hs-desc,.jc-desc,.jb-desc,.rc-desc,.bm-desc,.m-desc,.sh-desc,
+  .ev-item-meta,.row-info small) {
+  color: var(--fz-v2-quiet);
+  opacity: 1;
+}
+html[data-fz-v2] #btn-close {
+  color: #d5d9e4;
+}
+
+/* ==================== 1. VEÍCULOS (GARAGE, DEALERSHIP, FUEL, MECHANIC, CARCONTROL, RACING, CHOPSHOP) ==================== */
+html[data-fz-v2="garage"] .browser {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+  padding: 14px;
+  width: 396px;
+}
+html[data-fz-v2="garage"] #heading {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="garage"] #amount {
+  background: rgba(12, 15, 22, 0.84);
+  padding: 10px 18px;
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="garage"] .filters button:not(.on) {
+  color: #d2d7e2;
+  background: #242832;
+}
+html[data-fz-v2="garage"] .tools label {
+  background: rgba(9, 11, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-fz-v2="garage"] .row {
+  border-radius: 3px;
+}
+html[data-fz-v2="garage"] .row:not(.chosen) {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+html[data-fz-v2="garage"] .row.chosen {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  border-color: var(--fz-v2-active-bg);
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="garage"] .state.out {
+  background: #852b3f;
+  color: #ffedf1;
+  border-radius: 2px;
+}
+html[data-fz-v2="garage"] #primary {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="garage"] #extras button {
+  background: #272b34;
+  color: #eff1f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-fz-v2="dealership"] #showroomBar {
+  background: rgba(14, 16, 23, 0.92);
+  border-radius: 3px;
+}
+html[data-fz-v2="dealership"] .funds {
+  background: rgba(9, 11, 17, 0.76);
+  padding: 8px 14px;
+  border-radius: 3px;
+}
+html[data-fz-v2="dealership"] .browser {
+  background: linear-gradient(0deg, #0c0e14, rgba(18, 21, 29, 0.98));
+  border-top: var(--fz-v2-top);
+}
+html[data-fz-v2="dealership"] .row {
+  border-radius: 3px;
+}
+html[data-fz-v2="dealership"] .row.chosen {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="dealership"] #details {
+  padding: 10px 15px;
+  background: rgba(12, 15, 23, 0.84);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 4px;
+}
+html[data-fz-v2="dealership"] #test {
+  background: #1e222a;
+}
+
+html[data-fz-v2="fuel"] .gas-grid[hidden] {
+  display: none !important;
+}
+html[data-fz-v2="fuel"] .gas-card {
+  padding: 20px;
+}
+html[data-fz-v2="fuel"] .tank-box,
+html[data-fz-v2="fuel"] .m-card {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="fuel"] .gas-hint,
+html[data-fz-v2="fuel"] .m-card small,
+html[data-fz-v2="fuel"] .field-lbl,
+html[data-fz-v2="fuel"] #footNote {
+  color: var(--fz-v2-quiet);
+}
+html[data-fz-v2="fuel"] #totalVal {
+  color: #86e6bf;
+}
+html[data-fz-v2="fuel"] .q-btn {
+  background: #282d36;
+  border-radius: 2px;
+}
+
+html[data-fz-v2="mechanic"] .mk-shell {
+  padding: 16px;
+}
+html[data-fz-v2="mechanic"] .mk-stats {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+html[data-fz-v2="mechanic"] .mk-row {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="mechanic"] .mk-lvl:not(.on) {
+  background: rgba(255, 255, 255, 0.07);
+}
+html[data-fz-v2="mechanic"] .mk-stat small,
+html[data-fz-v2="mechanic"] .mk-row-head em {
+  color: var(--fz-v2-quiet);
+}
+html[data-fz-v2="mechanic"] .mk-total-bar {
+  background: #242934;
+  color: #ffffff;
+}
+html[data-fz-v2="mechanic"] .mk-plate-badge {
+  background: rgba(13, 17, 26, 0.92);
+}
+
+html[data-fz-v2="carcontrol"] .cc-ribbon {
+  background: rgba(16, 19, 26, 0.92);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  border-radius: 4px;
+}
+html[data-fz-v2="carcontrol"] .cc-col-head {
+  background: #11141c;
+  color: #eceffa;
+  letter-spacing: 0.06em;
+}
+html[data-fz-v2="carcontrol"] .cc-grid button {
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+html[data-fz-v2="carcontrol"] .cc-grid button.active {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  box-shadow: inset 0 -3px #ffffff;
+}
+html[data-fz-v2="carcontrol"] .cc-foot {
+  background: rgba(13, 16, 25, 0.88);
+  border-radius: 3px;
+}
+
+html[data-fz-v2="racing"] .rc-row:first-child {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 2px 0 #ffffff;
+}
+
+html[data-fz-v2="chopshop"] .ch-slot,
+html[data-fz-v2="chopshop"] .ch-tool {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="chopshop"] .ch-tool.active {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 -2px #ffffff;
+}
+html[data-fz-v2="chopshop"] #chRunBtn {
+  clip-path: var(--fz-v2-cut);
+}
+
+/* ==================== 2. HUD, PAUSE, FPS, INVENTORY, TARGET, WEAPONWHEEL, CROSSHAIR, NOTIFY, DEATH, BRIDGE, LOADING ==================== */
+html[data-fz-v2="hud"] #compassWrap {
+  background: linear-gradient(90deg, transparent, rgba(16, 20, 30, 0.84) 20% 80%, transparent);
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+html[data-fz-v2="hud"] #compViewport {
+  mask-image: linear-gradient(90deg, transparent, #000 28% 72%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28% 72%, transparent);
+}
+html[data-fz-v2="hud"] #viClock {
+  background: rgba(16, 19, 26, 0.88);
+  clip-path: var(--fz-v2-cut);
+  padding: 5px 12px;
+}
+html[data-fz-v2="hud"] #mmLoc {
+  background: rgba(10, 13, 20, 0.82);
+  border-radius: 3px;
+}
+html[data-fz-v2="hud"] #speedoWrap {
+  background: radial-gradient(circle, rgba(12, 14, 23, 0.8) 20%, rgba(11, 13, 20, 0.74) 60%, transparent 62%);
+}
+html[data-fz-v2="hud"] .indicators {
+  background: rgba(16, 19, 26, 0.86);
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+html[data-fz-v2="hud"] #vitals {
+  background: rgba(13, 16, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
+html[data-fz-v2="hud"] .fz-set-sub,
+html[data-fz-v2="hud"] .fz-set-foot {
+  color: var(--fz-v2-quiet);
+}
+html[data-fz-v2="hud"] .fz-set-group {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 3px;
+}
+
+html[data-fz-v2="pause"] .qm-poly {
+  background: linear-gradient(112deg, rgba(11, 13, 19, 0.98) 20%, rgba(19, 24, 33, 0.92));
+}
+html[data-fz-v2="pause"] .qm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 22px;
+}
+html[data-fz-v2="pause"] .qm-item:not(.active) {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.055), transparent);
+  color: #e5e8f1;
+}
+html[data-fz-v2="pause"] .qm-item.active::after {
+  content: "→";
+  font: 500 20px Inter, sans-serif;
+}
+html[data-fz-v2="pause"] #qmDisconnect {
+  color: #ff9399;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+html[data-fz-v2="pause"] .mp-row {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 3px;
+}
+html[data-fz-v2="pause"] .mp-region,
+html[data-fz-v2="pause"] .st-right,
+html[data-fz-v2="pause"] .st-row {
+  background: rgba(16, 20, 29, 0.9);
+  border-radius: 4px;
+}
+
+html[data-fz-v2="fps"] .fp-stat,
+html[data-fz-v2="fps"] .fp-prof-card {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 4px;
+}
+html[data-fz-v2="fps"] .fp-prof-card.on {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 3px #ffffff;
+}
+html[data-fz-v2="fps"] .fp-prof-card.on .fp-prof-tag {
+  background: #ffffff;
+  color: #101218;
+}
+html[data-fz-v2="fps"] .fp-stat.hi {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+}
+html[data-fz-v2="fps"] .fp-prof-card p {
+  color: var(--fz-v2-quiet);
+}
+
+html[data-fz-v2="inventory"] .side {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+html[data-fz-v2="inventory"] .gauge > div {
+  background: #f4f6ff;
+}
+html[data-fz-v2="inventory"] .cell {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-fz-v2="inventory"] .cell.full {
+  background: linear-gradient(145deg, #2d323e, #1d2029);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html[data-fz-v2="inventory"] .cell .key {
+  background: #ffffff;
+  color: #101218;
+  border-radius: 2px;
+}
+/* Correção estrutural do estudo: separa profissão (#who) da barra de atalhos (#help) */
+html[data-fz-v2="inventory"] #help {
+  bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 3px;
+}
+html[data-fz-v2="inventory"] #who {
+  bottom: 74px;
+  background: rgba(13, 16, 24, 0.86);
+  padding: 8px 22px;
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="inventory"] #myJob {
+  color: var(--fz-v2-quiet);
+}
+
+html[data-fz-v2="target"] .choice .words {
+  background: rgba(13, 17, 26, 0.88);
+  color: #e0e6ef;
+  padding: 6px 14px;
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+html[data-fz-v2="target"] .choice.at .words {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="target"] .choice .text {
+  color: inherit;
+  text-shadow: none;
+}
+html[data-fz-v2="target"] .choice .words::before {
+  display: none;
+}
+
+html[data-fz-v2="weaponwheel"] .ww-wedge:not(.selected) {
+  fill: rgba(16, 20, 31, 0.92);
+  stroke: rgba(255, 255, 255, 0.17);
+  stroke-width: 1px;
+}
+html[data-fz-v2="weaponwheel"] .ww-wedge.selected {
+  fill: #f6f7fb;
+}
+html[data-fz-v2="weaponwheel"] .wheel-center {
+  background: rgba(16, 20, 27, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+html[data-fz-v2="weaponwheel"] .ww-hint {
+  background: rgba(16, 19, 28, 0.93);
+  border-radius: 3px;
+}
+
+html[data-fz-v2="crosshair"] section {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+html[data-fz-v2="crosshair"] #submit {
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="notify"] .note {
+  background: rgba(16, 19, 26, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(8, 11, 19, 0.32);
+}
+html[data-fz-v2="notify"] .note .text {
+  color: #d1d7e2;
+}
+html[data-fz-v2="notify"] .note .amount {
+  color: #7ae3b8;
+}
+
+html[data-fz-v2="death"] #text {
+  font-family: Inter, sans-serif;
+  text-transform: none;
+  color: #d8dee9;
+}
+html[data-fz-v2="death"] #death-dock {
+  background: rgba(16, 18, 24, 0.88);
+  border-radius: 4px;
+}
+
+html[data-fz-v2="bridge"] #prompt-input {
+  background: #090b11;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 3px;
+}
+html[data-fz-v2="bridge"] .fz-actions button {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="bridge"] #prompt-confirm {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+}
+html[data-fz-v2="bridge"] #prompt-cancel {
+  background: #262b35;
+}
+html[data-fz-v2] #fz-g-next {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2] #fz-g-kicker,
+html[data-fz-v2] #fz-g-text {
+  color: #d7deea;
+}
+
+html[data-fz-v2="loading"] .player,
+html[data-fz-v2="loading"] .topbar {
+  background: rgba(16, 18, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+html[data-fz-v2="loading"] #track-sub {
+  color: var(--fz-v2-quiet);
+}
+
+/* ==================== 3. PERSONAGEM, ROUPAS, VESTUÁRIO, CORRENTES, EMOTES, CAM ==================== */
+html[data-fz-v2="creator"] .mc-slot,
+html[data-fz-v2="creator"] .sp-item,
+html[data-fz-v2="creator"] .arr-item {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="creator"] .mc-slot:not(.selected) {
+  background: rgba(16, 19, 26, 0.94);
+}
+html[data-fz-v2="creator"] .form {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+html[data-fz-v2="creator"] .form .field input {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0d13;
+}
+html[data-fz-v2="creator"] .sp-pin.active {
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+html[data-fz-v2="creator"] .arr-dock {
+  background: rgba(12, 16, 26, 0.92);
+  border-radius: 3px;
+}
+
+html[data-fz-v2="clothing"] .panel .items {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+html[data-fz-v2="clothing"] .items .row {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="clothing"] .items .row:not(.on) {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+}
+html[data-fz-v2="clothing"] .items .row.on {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+}
+
+html[data-fz-v2="wardrobe"] .wedge.on { fill: rgba(23, 28, 39, 0.92); }
+html[data-fz-v2="wardrobe"] .wedge.off { fill: rgba(11, 14, 24, 0.76); }
+html[data-fz-v2="wardrobe"] #hubBtn {
+  background: rgba(14, 17, 25, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+html[data-fz-v2="wardrobe"] .op-card {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="wardrobe"] .op-btn.wear {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+}
+html[data-fz-v2="wardrobe"] .op-btn.del {
+  color: #ff97a5;
+  background: rgba(255, 132, 145, 0.08);
+}
+
+html[data-fz-v2="chains"] .jGrid button {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="chains"] .jGrid button.sel {
+  box-shadow: inset 0 -3px #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+html[data-fz-v2="emotes"] .emote-card {
+  border-radius: 3px;
+}
+html[data-fz-v2="emotes"] .emote-card:not(.selected) {
+  background: rgba(255, 255, 255, 0.05);
+}
+html[data-fz-v2="emotes"] #emPlay {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html[data-fz-v2="cam"] .seg button:not(.sel) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9d0df;
+}
+html[data-fz-v2="cam"] #camInfo {
+  background: rgba(16, 19, 26, 0.92);
+}
+
+/* ==================== 4. ECONOMIA, EMPRESAS, CASAS, PORTAS, ROTAS, ASSALTOS ==================== */
+html[data-fz-v2="bank"] .bk-tab {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="bank"] .bk-tab:not(.active) {
+  background: rgba(16, 19, 26, 0.94);
+}
+html[data-fz-v2="bank"] .bk-tab small {
+  color: #bfc4d1;
+  opacity: 1;
+}
+html[data-fz-v2="bank"] .bk-tab.active small {
+  color: #525664;
+}
+html[data-fz-v2="bank"] .tx-amt.in,
+html[data-fz-v2="bank"] .tx-ic.in {
+  color: #69dfaf;
+}
+html[data-fz-v2="bank"] .tx-amt.out,
+html[data-fz-v2="bank"] .tx-ic.out {
+  color: #ff8a98;
+}
+
+html[data-fz-v2="shop"] .sh-card {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 3px;
+}
+html[data-fz-v2="shop"] .sh-search {
+  background: rgba(9, 11, 16, 0.72);
+}
+html[data-fz-v2="shop"] .qty button {
+  background: #292e39;
+  border-radius: 3px;
+}
+
+html[data-fz-v2="society"] .so-card input {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-fz-v2="society"] #soWit {
+  background: #292e38;
+  color: #ffffff;
+}
+html[data-fz-v2="society"] #bSend {
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="craft"] .cr-item {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="craft"] .cr-item.active {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 3px 0 #ffffff;
+}
+html[data-fz-v2="craft"] #crMake {
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="houses"] .hs-tab {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="houses"] .hs-row:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+html[data-fz-v2="houses"] .hs-pin.active {
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+html[data-fz-v2="doors"] .row {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="doors"] .row.on {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+}
+html[data-fz-v2="doors"] .row:not(.on) {
+  background: rgba(255, 255, 255, 0.055);
+  color: #eff2fa;
+}
+
+html[data-fz-v2="routes"] .rt-npc {
+  background: #f5f6fa;
+  border-radius: 3px;
+  border-left: 4px solid #151820;
+}
+html[data-fz-v2="routes"] .rt-choices button {
+  clip-path: var(--fz-v2-cut);
+}
+html[data-fz-v2="routes"] .rt-choices button:disabled {
+  opacity: 0.72;
+  background: #222630;
+  color: #ced6e1;
+}
+html[data-fz-v2="routes"] .rt-dock {
+  background: rgba(16, 19, 27, 0.92);
+  border-radius: 3px;
+}
+
+html[data-fz-v2="heists"] .hs-ico img {
+  filter: brightness(0) invert(1);
+}
+html[data-fz-v2="heists"] .hs-risk.high {
+  background: #982e40;
+  color: #ffffff;
+}
+
+/* ==================== 5. COMUNICAÇÃO, SERVIÇOS, LAZER, ADMIN & FERRAMENTAS ==================== */
+/* Correção estrutural do estudo: impede widgets da home de vazarem atrás da tela de bloqueio */
+html[data-fz-v2="phone"] #v-lock:not([hidden]) ~ #v-home {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html[data-fz-v2="phone"] .psd-btn {
+  background: rgba(17, 20, 28, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 4px;
+}
+html[data-fz-v2="phone"] .psd-btn kbd {
+  background: #f4f5f8;
+  color: #10131a;
+  border-radius: 2px;
+}
+html[data-fz-v2="phone"] .w-card {
+  background: rgba(18, 21, 34, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+}
+
+html[data-fz-v2="chat"] .c-msg {
+  background: rgba(14, 17, 25, 0.92);
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 2px solid #c1cad9;
+  box-shadow: none;
+}
+html[data-fz-v2="chat"] #chatForm {
+  background: rgba(12, 15, 22, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+html[data-fz-v2="chat"] #chat-dock {
+  background: rgba(17, 20, 26, 0.86);
+}
+
+html[data-fz-v2="radio"] .rd-screen {
+  background: #080b11;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+html[data-fz-v2="radio"] #rdLeave {
+  color: #ff98a0;
+  background: rgba(255, 123, 137, 0.09);
+}
+
+html[data-fz-v2="sound"] .phone {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-fz-v2="announce"] .ad-banner {
+  background: rgba(16, 20, 29, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+html[data-fz-v2="announce"] #adSubmit {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="report"] section {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 4px;
+}
+html[data-fz-v2="report"] #msg,
+html[data-fz-v2="report"] #type {
+  background: #090c11;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+html[data-fz-v2="report"] #submit {
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="mdt"] .m-side { background: #0d0f15; }
+html[data-fz-v2="mdt"] .m-row { border-left: 2px solid rgba(255, 255, 255, 0.22); }
+html[data-fz-v2="mdt"] .rev-slot.has {
+  background: linear-gradient(145deg, #303543, #20232d);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-fz-v2="mdt"] .rev-slot.empty {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+html[data-fz-v2="mdt"] .rev-target {
+  background: rgba(13, 17, 27, 0.88);
+}
+
+html[data-fz-v2="jail"] #jlWorkBox {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+html[data-fz-v2="jail"] #jlForm input {
+  background: #0a0c10;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+html[data-fz-v2="jail"] #jl-hud {
+  background: rgba(13, 17, 26, 0.94);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  border-radius: 4px;
+}
+
+html[data-fz-v2="helicam"] .hc-tl,
+html[data-fz-v2="helicam"] .hc-tr,
+html[data-fz-v2="helicam"] #hcTarget {
+  background: rgba(8, 13, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  backdrop-filter: blur(7px);
+}
+html[data-fz-v2="helicam"] #hcLockedTag {
+  background: #fafbff;
+  color: #12141a;
+}
+
+html[data-fz-v2="events"] .ev-kpi {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+html[data-fz-v2="events"] #btnCheckIn {
+  background: #2c303b;
+  color: #f5f6fa;
+}
+
+html[data-fz-v2="casino"] .cs-stage {
+  background: radial-gradient(ellipse at 50% 100%, #252632, #101217);
+}
+html[data-fz-v2="casino"] .cs-betbar {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html[data-fz-v2="scratchcard"] .sc-card {
+  background: var(--fz-v2-card);
+  border: 1px solid var(--fz-v2-border);
+  border-top: var(--fz-v2-top);
+  box-shadow: var(--fz-v2-shadow);
+  border-radius: 5px;
+}
+html[data-fz-v2="scratchcard"] #btnDone {
+  background: var(--fz-v2-active-bg);
+  color: var(--fz-v2-active-fg);
+  clip-path: var(--fz-v2-cut);
+}
+
+html[data-fz-v2="admin"] .fz-adm-side {
+  background: rgba(11, 14, 21, 0.92);
+}
+html[data-fz-v2="admin"] .fz-block {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 4px;
+}
+html[data-fz-v2="admin"] .fz-veh-card:not(.on) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html[data-fz-v2="shield"] .sh-side { background: #0d0f15; }
+html[data-fz-v2="shield"] .kpi { background: rgba(255, 255, 255, 0.05); border-radius: 3px; }
+html[data-fz-v2="shield"] .row-card.sev-medium { border-left: 3px solid #f5c584; }
+html[data-fz-v2="shield"] .row-card.sev-low { border-left: 3px solid #8bc1c7; }
+html[data-fz-v2="shield"] #shPanicBtn { color: #ff939e; }
+
+html[data-fz-v2="blips"] .bm-preview-bar { background: rgba(255, 255, 255, 0.05); }
+html[data-fz-v2="blips"] .bm-row-card {
+  background: var(--fz-v2-sub);
+  border: 1px solid var(--fz-v2-border-soft);
+  border-radius: 3px;
+}
+html[data-fz-v2="blips"] .bm-row-card.active {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 3px 0 #ffffff;
+}
+
+html[data-fz-v2="jobcreator"] .jc-btn.red {
+  background: transparent;
+  color: #ff909d;
+  border: 1px solid rgba(255, 144, 157, 0.35);
+}
+
+html[data-fz-v2="pview"] .prop-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+}
+html[data-fz-v2="pview"] .result-item {
+  border-radius: 3px;
+}
+html[data-fz-v2="pview"] .result-item.active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 3px 0 #ffffff;
+}
