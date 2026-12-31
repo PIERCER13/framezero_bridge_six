@@ -1,18 +1,18 @@
 /* ============================================================================
    FRAMEZERO BRIDGE UI KIT — 1:1 NOPIXEL V STYLE
-   Progress Bar fina ciano (#38e2ff) · Modais · Prompts · TextUI · Notificacoes
+   Progress Bar fina ciano (#ffffff) · Modais · Prompts · TextUI · Notificacoes
    ============================================================================ */
 :root {
   --fz-bg: rgba(14, 18, 24, 0.9);
   --fz-line: rgba(255, 255, 255, 0.11);
   --fz-text: #ffffff;
   --fz-muted: rgba(255, 255, 255, 0.62);
-  --fz-accent: #38e2ff;
-  --fz-accent-dim: rgba(56, 226, 255, 0.2);
+  --fz-accent: #ffffff;
+  --fz-accent-dim: rgba(255, 255, 255, 0.2);
   --fz-success: #2ef2a2;
   --fz-error: #ef4444;
   --fz-warning: #f59e0b;
-  --fz-info: #38e2ff;
+  --fz-info: #ffffff;
   --fz-font-title: "FZDisplay", "Barlow Condensed", sans-serif;
   --fz-font-body: "FZBody", "Barlow Condensed", "Segoe UI", sans-serif;
 }
@@ -46,7 +46,7 @@ body { font-family: var(--fz-font-body); color: var(--fz-text); overflow: hidden
   transition: background 0.12s, color 0.12s;
 }
 .fz-btn.gold { background: #ffffff; color: #0c0f14; }
-.fz-btn.gold:hover { background: var(--fz-accent); color: #081216; }
+.fz-btn.gold:hover { background: #e5e7eb; color: #081216; }
 .fz-btn.ghost { background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.85); border: 1px solid var(--fz-line); }
 .fz-btn.ghost:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
 
@@ -75,7 +75,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 }
 .fz-prog-cancel kbd { min-width: 28px; height: 18px; font-size: 10px; padding: 0 5px; }
 .fz-progress-track { height: 4px; background: rgba(14, 18, 24, 0.78); border: 0; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-.fz-progress-track i { display: block; height: 100%; width: 0; background: var(--fz-accent); box-shadow: 0 0 10px rgba(56, 226, 255, 0.65); }
+.fz-progress-track i { display: block; height: 100%; width: 0; background: var(--fz-accent); box-shadow: 0 0 10px rgba(255, 255, 255, 0.65); }
 .fz-progress.cancelled .fz-progress-track i { background: var(--fz-error); box-shadow: none; }
 
 /* TextUI compacto estilo NoPixel V */
