@@ -119,11 +119,11 @@ RegisterNetEvent(framezero.Resource .. ":notify", function(kind, message, durati
     framezero.UI.Notify(framezero.NotifyType(kind), message, duration)
 end)
 
--- Atalho global F1 ("Como Funciona") encaminhado via engine caso o CEF/WebView2 consuma WM_HELP
+-- Atalho global F1 ("Ajuda") encaminhado via engine caso o CEF/WebView2 consuma WM_HELP
 RegisterCommand("fzguide", function()
     TriggerEvent("framezero:toggleGuide")
 end, false)
-pcall(RegisterKeyMapping, "fzguide", "Framezero: Como Funciona (Guia)", "keyboard", "F1")
+pcall(RegisterKeyMapping, "fzguide", "Framezero: Ajuda (Guia)", "keyboard", "F1")
 
 CreateThread(function()
     local lastF1 = 0
