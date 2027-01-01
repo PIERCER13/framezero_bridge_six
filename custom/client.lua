@@ -5,11 +5,6 @@
          bridge.
     [EN] Override client functions here. This file is never replaced by bridge updates.
 ]]
--- Este arquivo nunca é substituído pelas atualizações da bridge.
--- Funções: Notify · Progress · ShowText · HideText · AddSphere
--- AddModel · RemoveTarget · TriggerCallback · OnPlayerLoaded
--- This file is never replaced by bridge updates.
-
 -- Target próprio
 -- Usa o seu sistema de interação em todos os scripts Framezero.
 -- Com isto definido, Config.Target "auto" já escolhe o seu.
@@ -56,13 +51,11 @@
 -- Celular próprio
 -- Ensina ao bridge um celular que ele ainda não conhece. Todos os apps Framezero que usam
 -- framezero.RegisterPhoneApp("auto", ...) passam a aparecer nele, sem mexer em nenhum app.
--- Já vêm configurados: framezero_smartphone, framezero_tablet, lb-phone, lb-tablet, smartphone (Jester),
--- yseries, gksphone, qs-smartphone (também qs-smartphone-pro), sd-phone e sd-tablet.
+-- Já vêm configurados: framezero_phone e zex_phone.
 -- Own phone
 -- Teaches the bridge a phone it does not know yet. Every Framezero app that uses
 -- framezero.RegisterPhoneApp("auto", ...) starts to appear on it, without touching any app.
--- Already configured: framezero_smartphone, framezero_tablet, lb-phone, lb-tablet, smartphone (Jester),
--- yseries, gksphone, qs-smartphone (also qs-smartphone-pro), sd-phone and sd-tablet.
+-- Already configured: framezero_phone and zex_phone.
 --
 -- resources   = nomes possíveis da resource do celular (padrão: o próprio nome)
 -- register    = recebe a resource do celular, a resource do app e o spec do app. Retorne true se registrou.
