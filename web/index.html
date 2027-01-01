@@ -1,47 +1,25 @@
 <!doctype html>
-<html data-fz-v2="bridge" lang="pt-BR">
+<!--
+    FRAMEZERO · BRIDGE
+    [PT] Perguntas, pedidos, progresso, dica de tecla e avisos usados pelas resources. Visual: fz_kit (bridge).
+    [EN] Prompts, requests, progress, key tips and notices used by the resources. Look: fz_kit (bridge).
+-->
+<html data-fz-v2="bridge" lang="pt-BR" data-fz-resource="framezero_bridge">
 <head>
-  <meta charset="utf-8">
-  <title>Framezero Bridge</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="./fz_remaster_v2.css">
+<meta charset="utf-8">
+<title>Framezero · Bridge</title>
+<link rel="stylesheet" href="https://cfx-nui-framezero_bridge/web/fz_kit.css">
+<style>
+#hints{pointer-events:none}
+#toasts .notice{padding-bottom:14px;transition:opacity .22s,transform .22s}#toasts .out{opacity:0;transform:translateY(8px)}
+#working.cancelled{opacity:.55}#timer{transition-property:width;transition-timing-function:linear}
+.fzk [hidden]{display:none!important}
+</style>
 </head>
 <body>
-
-  <div id="prompt" class="fz-card fz-modal hidden">
-    <div class="fz-brand"><span class="fz-mark"></span>FRAMEZERO</div>
-    <h2 id="prompt-title"></h2>
-    <input id="prompt-input" type="text" maxlength="255" autocomplete="off">
-    <div class="fz-actions">
-      <button id="prompt-cancel" class="fz-btn ghost"></button>
-      <button id="prompt-confirm" class="fz-btn gold"></button>
-    </div>
-  </div>
-
-  <div id="request" class="fz-card fz-request hidden">
-    <div class="fz-brand"><span class="fz-mark"></span><span id="request-title"></span></div>
-    <p id="request-message"></p>
-    <div class="fz-keys">
-      <span><kbd id="key-accept"></kbd> <b id="label-accept"></b></span>
-      <span><kbd id="key-decline"></kbd> <b id="label-decline"></b></span>
-    </div>
-    <div class="fz-timer"><i id="request-bar"></i></div>
-  </div>
-
-  <div id="progress" class="fz-progress hidden">
-    <div class="fz-progress-label">
-      <span class="fz-mark"></span>
-      <span id="progress-label"></span>
-      <span id="progress-pct">0%</span>
-      <span class="fz-prog-cancel"><kbd>ESC</kbd> CANCELAR</span>
-    </div>
-    <div class="fz-progress-track"><i id="progress-bar"></i></div>
-  </div>
-
-  <div id="text" class="fz-text hidden"></div>
-
-  <div id="notify" class="fz-notify"></div>
-
-  <script src="js/app.js"></script>
+<main id="prompt" class="fzk screen-bridge" hidden></main>
+<section id="hints" class="fzk screen-bridge"></section>
+<script src="https://cfx-nui-framezero_bridge/web/fz_kit.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
