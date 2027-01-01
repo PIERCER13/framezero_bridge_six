@@ -1,5 +1,5 @@
 /**
- * @framezero/bridge-types v2.3.0
+ * @framezero/bridge-types v2.4.0
  * Official TypeScript / TypeScript-to-Lua (TSTL) definitions for framezero_bridge.
  * Platforms: ZexM · AmericasM (ASX) · VI:MP 0.4+ · FasterMP (XEL) · Standalone
  */
