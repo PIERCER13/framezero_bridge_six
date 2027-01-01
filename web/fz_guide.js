@@ -1,19 +1,19 @@
 'use strict';
-/* ============================================================================
-   FRAMEZERO INTERACTIVE TUTORIAL ENGINE + UNIFIED BOTTOM HINT DOCK ("F1 COMO FUNCIONA")
-   Padrao alto-contraste Preto Fosco + Branco Puro chanfrado (15 referencias).
-   Zero requestAnimationFrame ocioso!
-   ============================================================================ */
+/*
+    FRAMEZERO GUIDE
+    [PT] Ajuda da tela (F1) e menu das caixas de seleção, usados por todas as interfaces.
+         Os textos ficam em GUIDES, pelo nome da resource sem "framezero_". Visual: fz_kit.
+    [EN] Screen help (F1) and the select box menu shared by every interface.
+         Texts live in GUIDES, keyed by resource name without "framezero_". Look: fz_kit.
+*/
 (() => {
   if (window.__FZ_GUIDE_INIT__) return;
   window.__FZ_GUIDE_INIT__ = true;
 
-  // ==========================================================================
-  // FRAMEZERO UNIVERSAL CEF <SELECT> DROPDOWN ENGINE (ZexM / GTA VI OSR Fix)
+  // Menu das caixas de seleção (<select>)
   // No CEF offscreen do ZexM, popups nativos de <select> do SO nao abrem.
   // Este motor substitui o popup nativo por um menu DOM flutuante no padrao
   // Framezero para TODAS as NUIs automaticamente, disparando input/change reais.
-  // ==========================================================================
   (() => {
     if (window.__FZ_SELECT_FIX__) return;
     window.__FZ_SELECT_FIX__ = true;
@@ -21,60 +21,15 @@
     const style = document.createElement('style');
     style.id = 'fz-select-fix-css';
     style.textContent = `
-      #fz-select-menu {
-        position: fixed;
-        z-index: 2147483640;
-        min-width: 140px;
-        max-height: 260px;
-        overflow-y: auto;
-        background: rgba(12, 13, 17, 0.98);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.82);
-        padding: 4px;
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #ffffff;
-        user-select: none;
-      }
+      #fz-select-menu { position: fixed; z-index: 2147483640; min-width: 140px; max-height: 260px; overflow-y: auto; padding: 4px; background: #121212fa; border: 1px solid #ffffff3d; border-radius: 3px; box-shadow: 0 16px 42px #000c; color: #fff; user-select: none; font: 600 calc(14px * var(--fzs, 1))/1.25 FZKInter, sans-serif; }
       #fz-select-menu[hidden] { display: none !important; }
       #fz-select-menu::-webkit-scrollbar { width: 5px; }
-      #fz-select-menu::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); }
-      #fz-select-menu .fz-sel-grp {
-        padding: 6px 10px 4px;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.45);
-      }
-      #fz-select-menu .fz-sel-opt {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        width: 100%;
-        padding: 8px 11px;
-        border: 0;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.9);
-        font: 600 12.5px/1.25 Inter, system-ui, sans-serif;
-        text-align: left;
-        cursor: pointer;
-        transition: background 0.1s ease, color 0.1s ease;
-      }
-      #fz-select-menu .fz-sel-opt:hover:not(:disabled),
-      #fz-select-menu .fz-sel-opt.kbd-focus:not(:disabled) {
-        background: rgba(255, 255, 255, 0.14);
-        color: #ffffff;
-      }
-      #fz-select-menu .fz-sel-opt.active {
-        background: #ffffff;
-        color: #0c0d10;
-        font-weight: 800;
-      }
-      #fz-select-menu .fz-sel-opt:disabled {
-        opacity: 0.38;
-        cursor: not-allowed;
-      }
+      #fz-select-menu::-webkit-scrollbar-thumb { background: #ffffff47; }
+      #fz-select-menu .fz-sel-grp { padding: 6px 10px 4px; font-size: .78em; letter-spacing: .09em; text-transform: uppercase; color: #ffffff73; }
+      #fz-select-menu .fz-sel-opt { display: block; width: 100%; padding: .6em .8em; border: 0; border-radius: 2px; background: none; color: #ffffffe6; font: inherit; text-align: left; cursor: pointer; }
+      #fz-select-menu .fz-sel-opt:is(:hover, .kbd-focus):not(:disabled) { background: #ffffff24; color: #fff; }
+      #fz-select-menu .fz-sel-opt.active { background: #fff; color: #111; }
+      #fz-select-menu .fz-sel-opt:disabled { opacity: .38; cursor: not-allowed; }
     `;
     (document.head || document.documentElement).appendChild(style);
 
@@ -265,707 +220,113 @@
     window.addEventListener('blur', closeSelectMenu);
   })();
 
-  const resName = (typeof GetParentResourceName === 'function' ? GetParentResourceName() : '') ||
-    (document.documentElement.dataset.fzResource || '');
-
+  // Textos do guia: [título, texto, teclas, parte em destaque]. As teclas usam o formato do kit: "K Abrir|Esc Sair".
+  // Uma tela com mais de um painel separa os passos pelo id do painel que está aberto.
   const GUIDES = {
-    framezero_pause: {
-      name: 'MENU DE PAUSA & CONFIGURAÇÕES (ESC)',
-      visibleSel: '#pauseRoot:not([hidden])',
-      noDock: true,
-      hints: [['Q/E', 'ABAS'], ['ESC', 'CONTINUAR']],
-      steps: [
-        { title: 'MAPA AO VIVO DE LEONIDA', text: 'Veja sua posição atual em tempo real, clique em qualquer lugar do mapa ou em um ponto da lista para marcar GPS instantaneamente.', target: '#pzMapStage' },
-        { title: 'TECLAS & ATALHOS', text: 'Pesquise qualquer sistema do servidor, clique no botão branco da tecla e pressione o novo atalho desejado. Tudo fica salvo na sua conta.', target: '[data-tab="keys"]' },
-        { title: 'GRÁFICOS, RESOLUÇÃO & FPS BOOST', text: 'Escolha perfis de FPS (Ultra até Ultra FPS), ajuste distância de renderização (LOD), sombras e filtros visuais em tempo real ou abra as configurações nativas do GTA VI.', target: '[data-tab="graphics"]' },
-        { title: 'ÁUDIO, INTERFACE & SESSÃO', text: 'Controle volumes de som 3D e rádio, alcance de voz, modo daltônico, idioma e opções seguras de troca de personagem ou desconexão.', target: '[data-tab="audio"]' },
-      ],
+    admin: [['Módulos', 'Seis módulos ficam no menu e os outros nove em “Mais módulos”, com busca pelo nome.', 'F9 Abrir'], ['Veículos', 'Clique para escolher e dê dois cliques para criar. Digite um modelo que não está na lista para criar mesmo assim.'], ['Equipe', 'Escolha a ação, preencha os campos e confirme. Poderes, personagens e armas valem só para você.']],
+    announce: [['Novo anúncio', 'Preencha título, descrição e categoria. A prévia mostra como todos os jogadores vão ver.']],
+    bank: [['Sua conta', 'Confira seu saldo no cartão. Use as teclas de 1 a 6 para navegar entre as operações.', '', '.credit'], ['Movimentações', 'Saques, depósitos, transferências e boletos aparecem no extrato assim que acontecem.']],
+    blips: [['Marcadores', 'Crie um marcador, use sua posição ou o ponto do mapa e escolha o ícone e uma das 82 cores.'], ['Área e emprego', 'Adicione um raio, limite por emprego ou importe os modelos de Leonida. Tudo é salvo e enviado a todos.']],
+    cam: [['Câmera livre', 'Mova a câmera pelo cenário, escolha um dos 94 filtros e faça fotos limpas.']],
+    carcontrol: [['Controles do carro', 'Ligue o motor, acenda as luzes e abra portas e janelas sem sair do banco.']],
+    casino: [['Fichas e mesas', 'Compre ou venda fichas, defina a aposta e escolha entre roleta, blackjack e dados.']],
+    chains: [['Colares e joias', 'Escolha uma peça e ajuste a posição em X, Y e Z até encaixar no personagem.']],
+    chopshop: [['Desmanche', 'Coloque um item na bancada e escolha a serra ou a pistola pneumática.']],
+    clothing: [['Provador', 'Troque de aba com Q e E, escolha a categoria e experimente a peça.', 'Q Anterior|E Próxima']],
+    craft: [['Produção', 'Filtre por categoria, confira os materiais e fabrique. A barra mostra quanto falta.']],
+    creator: {
+      screen: [['Seu personagem', 'Escolha uma categoria e clique na peça para experimentar na hora. O total só é cobrado ao confirmar.'], ['Cores e variações', 'Quando a peça tem mais de uma cor ou estampa, as opções aparecem junto do nome dela.'], ['Câmera', 'Arraste o mouse para girar e use a roda para aproximar.']],
+      people: [['Personagens', 'Escolha um personagem ou um espaço livre para criar outro.', 'Enter Jogar']],
+      wake: [['Onde acordar', 'Escolha um local na lista ou direto no mapa. Sua última posição também aparece.', 'Enter Acordar']],
     },
-    framezero_multichar: {
-      name: 'SELETOR DE PERSONAGEM',
-      visibleSel: '#mc-root:not([hidden])',
-      hints: [['▲▼', 'ESCOLHER'], ['1-6', 'ATALHO'], ['C', 'CONFIGURAÇÕES'], ['ENTER', 'JOGAR']],
-      steps: [
-        { title: 'ESCOLHA SEU PERSONAGEM', text: 'Selecione um personagem nos espaços da direita ou clique num espaço livre para criar um novo morador de Leonida.', target: '.mc-slots', keys: [['1–6', 'Atalho'], ['ENTER', 'Jogar']] },
-        { title: 'ENTRAR OU CONFIGURAR', text: 'Use ENTER para entrar na cidade com o personagem selecionado ou C para ajustar preferências.', target: '.mc-actions' },
-      ],
+    crosshair: [['Sua mira', 'Ajuste cor, formato, tamanho e abertura. A prévia muda na hora.']],
+    dealership: [['Concessionária', 'Escolha o veículo e a cor, faça um teste ou compre. O carro vai direto para a sua garagem.']],
+    doors: [['Portas e acessos', 'Cadastre portas próximas, defina senhas e escolha quais grupos podem abrir.']],
+    emotes: [['Animações', 'Busque pelo nome ou troque de categoria com Q e E. Também funciona com /e e o nome no chat.', 'Q Anterior|E Próxima'], ['Favoritos', 'Favorite o que você mais usa para abrir pela roda. Estilos de andar ficam em /andar.']],
+    ems: [['Chamados 192', 'Atenda pacientes, marque o hospital no GPS, reanime, cure ou use a maca.']],
+    events: [['Encontros', 'Confirme presença, marque o GPS do evento e faça o check-in ao chegar.'], ['Ideias e torneios', 'Envie sugestões, vote nas ideias da cidade e inscreva-se nos torneios.']],
+    fps: [['Perfis', 'Escolha um perfil pronto ou ligue a meta de FPS para o ajuste ser automático.'], ['Ajuste fino', 'Mude distância, sombras e densidade, ou limpe o cache. O monitor pequeno abre com /fpshud.']],
+    freeroam: [['Arenas', 'Vá direto para uma arena, crie um esportivo para testar e repare ou desvire o veículo.']],
+    fuel: [['Abastecer', 'Digite os litros, use os atalhos ou pressione C para completar o tanque.', 'C Completar']],
+    garage: [['Sua garagem', 'Retire, guarde, resgate ou transfira seus veículos. Q e E trocam o filtro.', 'Q Anterior|E Próximo']],
+    heists: [['Alvos', 'Marque o GPS ou comece o arrombamento. A polícia recebe um alerta automático.']],
+    houses: [['Imóveis', 'Veja casas à venda, as suas, a loja de móveis e o construtor. O mapa mostra onde fica cada uma.'], ['Móveis e obra', 'Compre móveis pelo carrinho ou abra o construtor: G liga a grade, H mostra os tetos e L acende a luz.']],
+    hud: { settings: [['Seu HUD', 'Escolha o que aparece na tela, a unidade do velocímetro e as cores. Tudo muda na hora.']] },
+    inventory: {
+      screen: [['Sua mochila', 'Arraste para mover e use o botão direito para ver as opções do item.', 'Tab Abrir|Shift Enviar'], ['Acesso rápido', 'Deixe o que você mais usa nos atalhos de 1 a 5 e use sem abrir o inventário.', '1-5 Usar'], ['Roupas', 'A tecla K abre a roda de roupas.', 'K Roupas']],
+      search: [['Revista', 'Veja o que a pessoa carrega e arraste para o seu lado o que for apreendido.']],
     },
-    framezero_spawn: {
-      name: 'ESCOLHA ONDE ACORDAR',
-      visibleSel: '#sp-root:not([hidden])',
-      hints: [['1-7', 'ESCOLHER LOCAL'], ['CLIQUE', 'MARCAR NO MAPA'], ['ENTER', 'ACORDAR']],
-      steps: [
-        { title: 'PONTOS DE PARTIDA', text: 'Escolha um ponto de spawn na lista da esquerda (ou pelas teclas 1 a 7), incluindo sua Última Localização.', target: '.sp-list', keys: [['1–7', 'Escolher'], ['ENTER', 'Acordar']] },
-        { title: 'MAPA INTERATIVO DE LEONIDA', text: 'Clique diretamente em qualquer pin sobre o mapa oficial de Leonida para selecionar onde deseja acordar.', target: '.sp-map-wrap' },
-      ],
-    },
-    framezero_admin: {
-      name: 'PAINEL ADMIN',
-      visibleSel: '#fz:not([hidden])',
-      hints: [['F9', 'ABRIR/FECHAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PAINEL ADMIN FRAMEZERO', text: 'Sidebar organizada por categorias (Veículos & Mundo, Personagem & Arsenal, Moderação & Equipe e Gestão do Servidor) com busca instantânea de módulos.', target: '.fz-adm-side', keys: [['F9', 'Abrir/Fechar'], ['ESC', 'Sair']] },
-        { title: 'VEÍCULOS, TELEPORTE & CLIMA', text: 'Spawne veículos, repare/descapote/turbine o carro atual, teleporte por Leonida, ajuste clima/hora e limpe entidades em raio de 35m.', target: '.fz-adm-main' },
-        { title: 'PODERES, PEDS (777) & ARSENAL (89)', text: 'Alterne Noclip, Godmode, Invisível e Super Velocidade em Poderes & Utilidades; busque 777 NPCs/Animais em Peds & NPCs; entregue qualquer arma GTA VI em Arsenal & Armas.' },
-      ],
-    },
-    framezero_inventory: {
-      name: 'INVENTÁRIO & REVISTA',
-      visibleSel: '#screen:not([hidden]), #revista-root:not([hidden])',
-      hints: [['ARRASTAR', 'MOVER'], ['SHIFT+CLIQUE', 'ENVIAR'], ['1-5', 'ATALHOS'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'SUA MOCHILA', text: 'Visualize seus itens por raridade, filtre por categoria e acompanhe o peso carregado no topo.', target: '#left', keys: [['TAB', 'Abrir/Fechar'], ['1–5', 'Acesso rápido']] },
-        { title: 'CHÃO, PORTA-MALAS E REVISTA', text: 'No painel direito você interage com itens no chão, porta-malas, baús ou equipamentos na revista policial.', target: '#right, .rev-equip' },
-        { title: 'ACESSO RÁPIDO (1 A 5)', text: 'Arraste armas e itens frequentes para os 5 slots inferiores e ative sem abrir o inventário.', target: '#quick' },
-        { title: 'MENU RADIAL DE ROUPAS (K)', text: 'Para tirar e colocar roupas, pressione K (ou /roupa). Para alternar armas no scroll, gire a rodinha do mouse.', keys: [['K', 'Radial Roupas'], ['SCROLL', 'Roda de Armas']] },
-      ],
-    },
-    framezero_wardrobe: {
-      name: 'RADIAL DE ROUPAS',
-      visibleSel: '#radial-root:not([hidden])',
-      hints: [['K', 'ABRIR/FECHAR'], ['RMB', 'FECHAR'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'MENU RADIAL DE VESTUÁRIO', text: 'Retire ou recoloque individualmente chapéu, óculos, máscara, colar, camisa, colete, mochila, luvas, relógio, joias, calça, meias e sapatos.', target: '#wheelWrap' },
-        { title: 'BOTÃO CENTRAL (TUDO)', text: 'Clique no centro da roda para tirar ou vestir todas as peças de uma só vez.', target: '#hubBtn' },
-      ],
-    },
-    framezero_creator: {
-      name: 'PERSONAGEM, MULTI-CHAR & SPAWN',
-      visibleSel: '#screen.open, #mc-root:not([hidden]), #sp-root:not([hidden])',
-      hints: [['Q/E', 'ABA'], ['TAB', 'SEÇÃO'], ['ENTER', 'CONFIRMAR'], ['A/D', 'GIRAR'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'CRIADOR, ROUPAS, BARBEARIA & TATUAGEM', text: 'Experimente peças, cabelos, barbas e tatuagens sem compromisso. O Total da Compra aparece no topo direito e só é cobrado ao confirmar.', keys: [['1–4', 'Câmera'], ['Z', 'Desfazer'], ['X', 'Aleatório']] },
-        { title: 'CATEGORIAS E GRADE DE PEÇAS', text: 'Expanda a categoria desejada na esquerda e clique na peça para experimentar em tempo real no personagem.', target: '.parts' },
-        { title: 'TROCAR TEXTURA / VARIANTE', text: 'Quando a peça tiver mais de uma cor ou estampa, a barra TEXTURA / VARIANTE aparece logo abaixo da grade.', target: '.fz-textures, .fz-options' },
-        { title: 'CÂMERA E DETALHES', text: 'Pressione 1 (Rosto), 2 (Tronco), 3 (Pernas) ou 4 (Corpo inteiro) e use A / D ou arraste o mouse para girar.', target: '.fz-camera' },
-      ],
-    },
-    framezero_clothing: {
-      name: 'PROVADOR RÁPIDO',
-      visibleSel: '#app .panel',
-      hints: [['Q/E', 'ABAS'], ['ENTER', 'SELECIONAR'], ['ESC', 'VOLTAR']],
-      steps: [
-        { title: 'PROVADOR DE ROUPAS', text: 'Navegue pelas abas com Q e E, escolha a categoria e selecione a peça e textura desejada.', target: '.panel' },
-      ],
-    },
-    framezero_emotes: {
-      name: 'INTERAÇÕES & EMOTES',
-      visibleSel: '#fz:not([hidden])',
-      hints: [['Q/E', 'CATEGORIA'], ['B', 'RODA RÁPIDA'], ['X', 'PARAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: '1.344 INTERAÇÕES NATIVAS GTA VI', text: 'Use a busca ou a barra vertical de categorias à direita (teclas Q e E) para navegar por Danças, Sentar, Props, Expressões e Caminhadas.', target: '#mainPanel', keys: [['F6', 'Menu'], ['B', 'Roda Rápida'], ['X', 'Parar']] },
-        { title: 'FAVORITOS & ATALHOS', text: 'Favorite animações ou use /e <nome> e /andar <estilo> direto no chat.' },
-      ],
-    },
-    framezero_sound: {
-      name: 'SOM 3D & BOOMBOX',
-      visibleSel: '#app:not(.hidden):not([hidden])',
-      hints: [['/SOM', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PLAYER UNIVERSAL GTA VI', text: 'Busque ou cole links do YouTube, Spotify, Deezer ou SoundCloud com sincronia 3D em tempo real.', target: '#app' },
-        { title: 'BOOMBOX, CARRO E FONES', text: 'Toque no som automotivo, coloque uma Boombox no chão para a galera ouvir ou use Fones privados.' },
-      ],
-    },
-    framezero_garage: {
-      name: 'GARAGEM',
-      visibleSel: '#menu:not([hidden])',
-      hints: [['Q/E', 'FILTRO'], ['G', 'GUARDAR'], ['ENTER', 'RETIRAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'GARAGEM PESSOAL LEONIDA', text: 'Filtre seus veículos entre Todos, Favoritos e Na Rua (Q/E), retire, resgate veículos apreendidos, guarde (G) ou transfira para outro cidadão.', target: '#menu' },
-      ],
-    },
-    framezero_dealership: {
-      name: 'CONCESSIONÁRIA',
-      visibleSel: '#menu:not([hidden])',
-      hints: [['F', 'BUSCAR'], ['←/→', 'VEÍCULO'], ['ENTER', 'COMPRAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CONCESSIONÁRIA LEONIDA MOTORS', text: 'Explore os veículos nativos do GTA VI e exclusivos Framezero (BMW M2 G87, Dodge Charger EV, RAM TRX), escolha a pintura, faça Test-Drive em instância privada ou compre com envio direto para sua garagem.', target: '#menu' },
-      ],
-    },
-    framezero_cam: {
-      name: 'FREECAM & ESTÚDIO FOTO',
-      visibleSel: '#fz:not([hidden])',
-      hints: [['WASD', 'MOVER'], ['Q/E', 'ALTURA'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'CÂMERA LIVRE & MODO FOTO', text: 'Mova a câmera livremente pelo cenário, aplique 94 filtros cinematográficos e capture fotos limpas.', target: '#fz' },
-      ],
-    },
-    framezero_pview: {
-      name: 'PROP VIEWER STUDIO',
-      visibleSel: '#panel:not([hidden]), #hud:not([hidden])',
-      hints: [['TAB/G', 'PAINEL'], ['A/D', 'PROP'], ['F10', 'FOTO'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'CATÁLOGO DE 15.857 PROPS GTA VI', text: 'Pesquise qualquer objeto prop_am_* do GTA VI, troque o fundo chroma, gire o objeto e capture em PNG com F10.', target: '#panel' },
-      ],
-    },
-    framezero_hud: {
-      name: 'PERSONALIZAR HUD',
-      visibleSel: '#settingsModal:not([hidden])',
-      hints: [['/HUD', 'CONFIGURAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'BUNDLE UI LEONIDA', text: 'Personalize Status, Carteira, Bússola 360°, Velocímetro (KM/H ou MPH) e paleta de cores.', target: '#settingsModal .box' },
-      ],
-    },
-    framezero_chains: {
-      name: 'JOALHERIA & COLARES 3D',
-      visibleSel: '#fz:not([hidden])',
-      hints: [['/COLAR', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'COLARES, CORDÕES & PINGENTES', text: 'Equipe correntes e pingentes reais do GTA VI com física Secondary Motion e ajuste fino X/Y/Z.', target: '#fz' },
-      ],
-    },
-    framezero_crosshair: {
-      name: 'EDITOR DE MIRA',
-      visibleSel: 'main:not([hidden])',
-      hints: [['ENTER', 'SALVAR'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'MIRA PERSONALIZADA', text: 'Ajuste cor, formato, tamanho, espessura e abertura da mira com prévia ao vivo no centro da tela.', target: 'main section' },
-      ],
-    },
-    framezero_houses: {
-      name: 'CASAS, MÓVEIS & CONSTRUTOR',
-      visibleSel: '#fz-houses-root:not([hidden]), #win:not([hidden])',
-      hints: [['1-2', 'TROCAR SEÇÃO'], ['3', 'LOJA MÓVEIS'], ['4', 'CONSTRUIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'IMÓVEIS EM LEONIDA', text: 'Alterne entre À Venda, Minhas Casas, Loja de Móveis e Construtor. Clique nos pins do mapa para localizar cada imóvel.', target: '.hs-nav, #win' },
-        { title: 'LOJA DE MÓVEIS & CONSTRUTOR', text: 'Compre móveis no carrinho (aba 3) ou abra o Modo Construtor (aba 4) com Grid (G), Tetos (H), Luz (L) e peças modulares.' },
-      ],
-    },
-    framezero_doors: {
-      name: 'GERENCIADOR DE PORTAS',
-      visibleSel: '#win:not([hidden])',
-      hints: [['ENTER', 'SELECIONAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PORTAS & ACESSOS', text: 'Cadastre portas próximas, digite senhas, destrave fechaduras ou configure grupos autorizados.', target: '#win' },
-      ],
-    },
-    framezero_fuel: {
-      name: 'POSTO DE COMBUSTÍVEL',
-      visibleSel: 'main:not([hidden])',
-      hints: [['ENTER', 'ABASTECER'], ['C', 'COMPLETAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'ABASTECIMENTO RÁPIDO', text: 'Digite quantos litros deseja, clique nos atalhos rápidos (10L, 20L, 30L, 50L) ou pressione C para completar o tanque.', target: 'main section' },
-      ],
-    },
-    framezero_report: {
-      name: 'CENTRAL DE CHAMADOS',
-      visibleSel: 'main:not([hidden])',
-      hints: [['ENTER', 'ENVIAR'], ['ESC', 'SAIR']],
-      steps: [
-        { title: 'ENVIAR CHAMADO À EQUIPE', text: 'Escolha a categoria e descreva claramente sua dúvida, problema ou denúncia.', target: 'main section' },
-      ],
-    },
-    framezero_loading: {
-      name: 'TELA DE CARREGAMENTO',
-      visibleSel: '#loading-root:not([hidden])',
-      hints: [['ESPAÇO', 'PLAY/PAUSE'], ['M', 'MUDO'], ['←/→', 'FAIXA']],
-      steps: [
-        { title: 'PLAYER & REDES SOCIAIS', text: 'Troque de música, ajuste o volume no player e clique na estrela ★ para salvar sua faixa padrão ao entrar.', target: '.player' },
-        { title: 'LINKS OFICIAIS', text: 'Acesse Discord, redes sociais e a loja oficial do servidor pelos ícones no topo esquerdo.', target: '.topbar' },
-      ],
-    },
-    framezero_bank: {
-      name: 'FZ BANK',
-      visibleSel: '#bank-root:not([hidden])',
-      hints: [['1-6', 'SEÇÕES'], ['CLIQUE', 'SELECIONAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'SUA CONTA EM LEONIDA', text: 'Acompanhe saldo em conta e dinheiro em mãos no topo direito e navegue pelas 6 seções à esquerda (teclas 1 a 6).', target: '.bk-nav' },
-        { title: 'SAQUES, DEPÓSITOS, PIX E BOLETOS', text: 'Faça operações instantâneas e acompanhe todas as movimentações no extrato.', target: '.bk-panel' },
-      ],
-    },
-    framezero_shop: {
-      name: 'CONVENIÊNCIA 24H',
-      visibleSel: '#shop-root:not([hidden])',
-      hints: [['CLIQUE', 'ADICIONAR'], ['Q/E', 'ABA'], ['F', 'BUSCAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'LOJA DE CONVENIÊNCIA', text: 'Clique nos produtos para adicionar ao carrinho ou clique com o botão direito para favoritar.', target: '.sh-left' },
-        { title: 'CARRINHO E CHECKOUT', text: 'Ajuste quantidades e pressione ENTER para finalizar a compra de uma só vez.', target: '.sh-cart' },
-      ],
-    },
-    framezero_announce: {
-      name: 'ANÚNCIO GLOBAL',
-      visibleSel: '#ad-root:not([hidden])',
-      hints: [['ESC', 'CANCELAR']],
-      steps: [
-        { title: 'NOVO ANÚNCIO (/AD)', text: 'Preencha título, descrição e categoria na esquerda e veja o Preview ao vivo na direita antes de enviar para todos os jogadores.', target: '.ad-form' },
-      ],
-    },
-    framezero_chopshop: {
-      name: 'BANCADA DE DESMANCHE',
-      visibleSel: '#chop-root:not([hidden])',
-      hints: [['CLIQUE', 'SELECIONAR'], ['TAB', 'TROCAR ABA'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'DESMANCHE & FERRAMENTAS', text: 'Coloque um item na bancada à esquerda e selecione a Serra Industrial ou Pistola Pneumática à direita.', target: '.ch-left' },
-      ],
-    },
-    framezero_shield: {
-      name: 'FZ SHIELD PRO',
-      visibleSel: '#sh-root:not([hidden])',
-      hints: [['/SHIELD', 'PAINEL'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CENTRAL ANTI-CHEAT & ANTI-MODMENU', text: 'Monitore alertas ao vivo, Risk Score, Heartbeat anti-stop, 14 sensores independentes e banimentos persistentes.', target: '.sh-nav' },
-        { title: 'MODOS & LOCKDOWN (PÂNICO)', text: 'Alterne entre LOG, REVERT, KICK e BAN em 1 clique ou ative o Modo Pânico para travar spawn de entidades e explosões imediatamente.', target: '.sh-modes' },
-      ],
-    },
-    framezero_radio: {
-      name: 'RÁDIO TÁTICO',
-      visibleSel: '#rd-root:not([hidden])',
-      hints: [['/RADIO', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'FREQUÊNCIA & PRESETS', text: 'Digite uma frequência de 1.0 a 999.9 MHz ou escolha os canais rápidos da Polícia (911), EMS (192), Mecânica (500) e Facção (100).' },
-      ],
-    },
-    framezero_jail: {
-      name: 'SISTEMA PENITENCIÁRIO',
-      visibleSel: '#jl-panel:not([hidden])',
-      hints: [['/PRISAO', 'PAINEL'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PENA & SERVIÇO COMUNITÁRIO', text: 'Acompanhe o tempo restante da pena e realize tarefas de serviço comunitário para reduzir 15 segundos por atividade.' },
-      ],
-    },
-    framezero_mdt: {
-      name: 'MDT POLICIAL',
-      visibleSel: '#mdt-root:not([hidden])',
-      hints: [['/MDT', 'TABLET'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'OCORRÊNCIAS, MANDADOS E DISPATCH', text: 'Registre B.O.s, consulte cidadãos, receba alertas 10-90 em tempo real e acione rapidamente Helicam, Revista e Rádio Tático.' },
-      ],
-    },
-    framezero_craft: {
-      name: 'BANCADA DE CRAFT',
-      visibleSel: '#cr-root:not([hidden])',
-      hints: [['/CRAFT', 'BANCADA'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PRODUÇÃO & BLUEPRINTS', text: 'Filtre por categoria, confira os materiais necessários e clique em FABRICAR para produzir itens com barra de progresso ao vivo.' },
-      ],
-    },
-    framezero_mechanic: {
-      name: 'OFICINA MECÂNICA',
-      visibleSel: '#mc-ui:not([hidden])',
-      hints: [['/MECANICA', 'OFICINA'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'DIAGNÓSTICO, REPARO & TUNAGEM', text: 'Entre no veículo para visualizar integridade de Motor e Lataria em tempo real, reparar, lavar, instalar Turbo ou pintar a carroceria.' },
-      ],
-    },
-    framezero_society: {
-      name: 'EMPRESA & FACÇÃO',
-      visibleSel: '#soc-root:not([hidden])',
-      hints: [['/EMPRESA', 'PAINEL'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'COFRE CORPORATIVO & BOLETOS', text: 'Deposite ou saque do cofre da organização, acompanhe sua equipe e emita boletos que caem automaticamente no FZ BANK do cidadão.' },
-      ],
-    },
-    framezero_jobs: {
-      name: 'AGÊNCIA DE EMPREGOS',
-      visibleSel: '#jobs-root:not([hidden])',
-      hints: [['/EMPREGOS', 'AGÊNCIA'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CARREIRAS EM LEONIDA', text: 'Escolha entre Entregador Express, Taxista, Pescador ou Motorista de Carga. O GPS marca automaticamente pontos reais de Leonida.' },
-      ],
-    },
-    framezero_heists: {
-      name: 'ASSALTOS LEONIDA',
-      visibleSel: '#heists-root:not([hidden])',
-      hints: [['/ASSALTOS', 'ALVOS'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'ALVOS, LOCKPICK & ALERTA 10-90', text: 'Marque o GPS do alvo ou inicie o arrombamento diretamente com o minigame DESTRAVAR. A polícia recebe alerta automático no MDT.' },
-      ],
-    },
-    framezero_casino: {
-      name: 'CASSINO LEONIDA',
-      visibleSel: '#casino-root:not([hidden])',
-      hints: [['/CASSINO', 'MESAS'], ['/DADOS', 'ROLAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'ROLETA, BLACKJACK 21 & DADOS', text: 'Compre ou saque fichas no topo, defina sua aposta e alterne entre Roleta, Blackjack 21 e Dados em tempo real.' },
-      ],
-    },
-    framezero_ems: {
-      name: 'SAMU 192 & RESGATE',
-      visibleSel: '#ems-root:not([hidden])',
-      hints: [['/EMS', 'PAINEL'], ['/192', 'CHAMAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CHAMADOS 192, MACA & HOSPITAIS', text: 'Atenda cidadãos inconscientes, marque o GPS dos 6 hospitais reais de Leonida, reanime, cure ou posicione a maca médica.' },
-      ],
-    },
-    framezero_racing: {
-      name: 'CORRIDAS & RANKING',
-      visibleSel: '#race-root:not([hidden])',
-      hints: [['/CORRIDA', 'CIRCUITOS'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CIRCUITOS DE LEONIDA & LEADERBOARD', text: 'Escolha um dos 4 circuitos reais, acompanhe o cronômetro e os checkpoints ao vivo e registre seu recorde no ranking persistente.' },
-      ],
-    },
-    framezero_phone: {
-      name: 'SMARTPHONE LEONIDA',
-      visibleSel: '#phone-root:not([hidden])',
-      hints: [['/CELULAR', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: '10 APPS INTEGRADOS EM LEONIDA', text: 'Faça ligações de voz, envie SMS real, publique nos Classificados, acione 190/192 com GPS, consulte sua carteira, rádio, câmera e notas pessoais.' },
-      ],
-    },
-    framezero_jobcreator: {
-      name: 'JOB CREATOR',
-      visibleSel: '#jc-root:not([hidden])',
-      hints: [['/JOBCREATOR', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CRIADOR DE EMPREGOS & FACÇÕES SEM CÓDIGO', text: 'Crie organizações, defina cargos e salários à esquerda e adicione pontos de Cofre, Garagem, Loja, Craft, Roupas ou Rota na sua posição atual com PolyZone.' },
-      ],
-    },
-    framezero_freeroam: {
-      name: 'FREEROAM & ARENAS',
-      visibleSel: '#fr-root:not([hidden])',
-      hints: [['/FREEROAM', 'ARENAS'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'ARENAS, DRIFT & SPAWNER RÁPIDO', text: 'Teleporte instantaneamente para arenas de Leonida, crie esportivos para teste ou repare e desvire seu veículo em 1 clique.' },
-      ],
-    },
-    framezero_scratchcard: {
-      name: 'RASPADINHA LEONIDA',
-      visibleSel: '#sc-root:not([hidden])',
-      hints: [['ARRASTAR', 'RASPAR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'RASPE A PELÍCULA METÁLICA', text: 'Segure e arraste o mouse sobre o cartão prateado para revelar os 9 símbolos. Combine 3 símbolos iguais para ganhar o prêmio instantaneamente!', target: '.sc-board' },
-      ],
-    },
-    framezero_events: {
-      name: 'EVENTOS & LIGA LEONIDA',
-      visibleSel: '#ev-root:not([hidden])',
-      hints: [['1-3', 'ABAS'], ['/EVENTOS', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'ENCONTROS & CHECK-IN PRESENCIAL', text: 'Confirme presença (RSVP), marque o GPS do evento ativo e faça check-in ao chegar no local para somar presença.', target: '.ev-tabs' },
-        { title: 'CAIXA DE IDEIAS & TORNEIOS', text: 'Envie sugestões para a cidade, vote nas ideias da comunidade e inscreva-se em torneios oficiais com premiação automática no banco.', target: '.ev-body' },
-      ],
-    },
-    framezero_blips: {
-      name: 'BLIP MANAGER GTA VI',
-      visibleSel: '#bm-root:not([hidden])',
-      hints: [['/BLIPS', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'CRIAR & EDITAR BLIPS NATIVOS', text: 'Clique em + NOVO BLIP, capture sua posição ou o Waypoint marcado no mapa, escolha um ícone nativo GTA VI e uma das 82 cores oficiais.', target: '.bm-right' },
-        { title: 'RAIO, EMPREGO & SINCRONIZAÇÃO', text: 'Adicione zona de raio no mapa, restrinja por emprego ou importe os Presets reais de Leonida. Tudo salva em JSON e sincroniza ao vivo para todos.', target: '.bm-left' },
-      ],
-    },
-    framezero_fps: {
-      name: 'OTIMIZADOR DE FPS',
-      visibleSel: '#fpsRoot:not([hidden])',
-      hints: [['Q/E', 'ABAS'], ['/FPS', 'ABRIR'], ['ESC', 'FECHAR']],
-      steps: [
-        { title: 'PERFIS & AUTO-BOOST DINÂMICO', text: 'Escolha entre 5 perfis (Ultra a Ultra Performance) e ative a Meta de FPS para o script ajustar LOD e luzes automaticamente nas áreas mais pesadas.', target: '#profileGrid' },
-        { title: 'AJUSTE FINO, LIMPEZA & MONITOR HUD', text: 'Personalize LOD, sombras, densidade local e limpe cache/partículas em 1 clique. Ative o mini-monitor discreto em /fpshud.', target: '.fp-telemetry' },
-      ],
-    },
-    framezero_template: {
-      name: 'PAINEL FRAMEZERO',
-      visibleSel: '#fz:not([hidden]), #app:not([hidden])',
-      hints: [['ESC', 'FECHAR']],
-      steps: [
-        { title: 'INTERFACE FRAMEZERO', text: 'Use o mouse ou atalhos de teclado para navegar e pressione ESC a qualquer momento para fechar.' },
-      ],
-    },
+    jail: [['Sua pena', 'Veja o tempo que falta. Cada tarefa do serviço comunitário tira 15 segundos.']],
+    jobcreator: [['Criar organização', 'Defina cargos e salários e adicione cofre, garagem, loja, produção, roupas ou rota na sua posição.']],
+    jobs: [['Trabalhos', 'Escolha um trabalho. O GPS marca os pontos da rota sozinho.']],
+    mdt: [['Ocorrências', 'Registre boletins, consulte cidadãos e receba os alertas ao vivo.']],
+    mechanic: [['Oficina', 'Entre no veículo para ver motor e lataria, reparar, lavar, instalar turbo e pintar.']],
+    pause: { pause: [['Mapa', 'Clique no mapa ou em um local da lista para marcar o GPS.', 'N Dia / noite'], ['Configurações', 'Gráficos, áudio, voz e interface mudam na hora. Q e E trocam de aba.', 'Q Anterior|E Próxima'], ['Teclas', 'Busque o atalho, clique na tecla e pressione a nova. Fica salvo na sua conta.']] },
+    pview: [['Objetos do jogo', 'Busque entre 15.857 objetos, troque o fundo, gire e salve a imagem com F10.', 'F10 Salvar']],
+    racing: [['Circuitos', 'Escolha um circuito. O cronômetro e os pontos aparecem na tela e seu recorde entra no ranking.']],
+    radio: [['Rádio', 'Digite uma frequência de 1.0 a 999.9 ou escolha um canal rápido.']],
+    report: [['Falar com a equipe', 'Escolha a categoria e conte o que aconteceu. A equipe recebe na hora.']],
+    routes: [['Rotas', 'Escolha uma rota e siga o GPS de ponto em ponto.']],
+    scratchcard: [['Raspadinha', 'Segure e arraste para raspar. Três símbolos iguais valem o prêmio.']],
+    shield: [['Proteção', 'Acompanhe alertas, risco de cada jogador, sensores e banimentos.'], ['Modos', 'Troque entre registrar, reverter, expulsar e banir. O modo pânico trava a criação de objetos.']],
+    shop: [['Loja', 'Clique no produto para adicionar. O botão direito marca como favorito.'], ['Carrinho', 'Ajuste as quantidades e finalize tudo de uma vez.', 'Enter Comprar']],
+    society: [['Empresa', 'Use o cofre, acompanhe a equipe e emita boletos. Eles chegam no FZ Bank do cidadão.']],
+    wardrobe: [['Roupas', 'Clique em uma parte da roda para tirar ou vestir. O centro faz isso com tudo.', 'K Abrir']],
   };
-
-  const PASSIVE_RESOURCES = new Set([
-    'framezero_notify', 'framezero_target', 'framezero_death',
-    'framezero_weaponwheel', 'framezero_helicam', 'framezero_bridge',
-    'framezero_phone', 'framezero_loading'
-  ]);
-  if (PASSIVE_RESOURCES.has(resName)) return;
-
-  const GUIDE_UI_I18N = {
-    en: { how: 'HELP', exit: 'EXIT', back: 'BACK', next: 'NEXT', gotit: 'GOT IT', of: 'OF', fallbackTitle: 'HOW TO USE THIS INTERFACE', fallbackText: 'Navigate with mouse or keyboard. Press ESC to close and return to the game.', helpKey: 'Help', closeKey: 'Close' },
-    pt: { how: 'AJUDA', exit: 'SAIR', back: 'VOLTAR', next: 'PRÓXIMO', gotit: 'ENTENDI', of: 'DE', fallbackTitle: 'COMO USAR ESTA INTERFACE', fallbackText: 'Navegue com o mouse ou teclado. Pressione ESC para fechar e voltar ao jogo.', helpKey: 'Ajuda', closeKey: 'Fechar' },
-    pl: { how: 'POMOC', exit: 'WYJDŹ', back: 'WSTECZ', next: 'DALEJ', gotit: 'ROZUMIEM', of: 'Z', fallbackTitle: 'JAK KORZYSTAĆ Z INTERFEJSU', fallbackText: 'Nawiguj myszą lub klawiaturą. Naciśnij ESC, aby zamknąć i wrócić do gry.', helpKey: 'Pomoc', closeKey: 'Zamknij' },
-    fr: { how: 'AIDE', exit: 'QUITTER', back: 'RETOUR', next: 'SUIVANT', gotit: 'COMPRIS', of: 'SUR', fallbackTitle: 'UTILISER CETTE INTERFACE', fallbackText: 'Naviguez à la souris ou au clavier. Appuyez sur ÉCHAP pour fermer et revenir en jeu.', helpKey: 'Aide', closeKey: 'Fermer' },
-    es: { how: 'AYUDA', exit: 'SALIR', back: 'ATRÁS', next: 'SIGUIENTE', gotit: 'ENTENDIDO', of: 'DE', fallbackTitle: 'CÓMO USAR ESTA INTERFAZ', fallbackText: 'Navega con el ratón o el teclado. Pulsa ESC para cerrar y volver al juego.', helpKey: 'Ayuda', closeKey: 'Cerrar' },
+  const WORDS = {
+    en: ['Help', 'Exit', 'Back', 'Next', 'Got it', 'How to use', 'Use the mouse or the keyboard. Esc closes and returns to the game.'],
+    pt: ['Ajuda', 'Sair', 'Voltar', 'Próximo', 'Entendi', 'Como usar', 'Use o mouse ou o teclado. Esc fecha e volta ao jogo.'],
+    pl: ['Pomoc', 'Wyjdź', 'Wstecz', 'Dalej', 'Rozumiem', 'Jak używać', 'Użyj myszy lub klawiatury. Esc zamyka i wraca do gry.'],
+    fr: ['Aide', 'Quitter', 'Retour', 'Suivant', 'Compris', 'Mode d’emploi', 'Utilisez la souris ou le clavier. Échap ferme et revient au jeu.'],
+    es: ['Ayuda', 'Salir', 'Atrás', 'Siguiente', 'Entendido', 'Cómo usar', 'Usa el ratón o el teclado. Esc cierra y vuelve al juego.'],
   };
-  const GUIDE_LANG_ALIAS = { en: 'en', 'en-us': 'en', pt: 'pt', 'pt-br': 'pt', ptbr: 'pt', pl: 'pl', fr: 'fr', es: 'es' };
-  let activeLang = GUIDE_LANG_ALIAS[String(window.FRAMEZERO_LOCALE || (typeof localStorage !== 'undefined' && localStorage.getItem('framezero_locale')) || document.documentElement.lang || 'pt').toLowerCase()] || 'pt';
-  const uiStr = () => GUIDE_UI_I18N[activeLang] || GUIDE_UI_I18N.pt;
+  const PASSIVE = ['notify', 'target', 'death', 'weaponwheel', 'helicam', 'bridge', 'phone', 'loading', 'chat'];
+  const name = ((typeof GetParentResourceName === 'function' && GetParentResourceName()) || document.documentElement.dataset.fzResource || '').replace(/^framezero_/, '');
+  if (!window.FZK || PASSIVE.includes(name)) return;
 
-  const guide = GUIDES[resName] || {
-    name: (resName || 'FRAMEZERO').replace(/^framezero_/i, '').toUpperCase(),
-    visibleSel: '#app:not([hidden]), #fz:not([hidden]), #screen:not([hidden]), #panel:not([hidden]), main:not([hidden])',
-    hints: [['ESC', uiStr().closeKey.toUpperCase()]],
-    steps: [
-      { title: uiStr().fallbackTitle, text: uiStr().fallbackText, keys: [['F1', uiStr().helpKey], ['ESC', uiStr().closeKey]] },
-    ],
-  };
+  const { pos, brand, line, row, h, p, tag, space, rule, hints, btn, main, A, on } = FZK;
+  let lang = 'pt', steps = null, at = 0, last = 0, box = null;
+  const setLang = (code) => { const k = String(code || '').slice(0, 2).toLowerCase(); if (WORDS[k]) lang = k; };
+  try { setLang(window.FRAMEZERO_LOCALE || localStorage.getItem('framezero_locale') || document.documentElement.lang); } catch {}
 
-  // Sem dock flutuante da bridge: cada interface renderiza sua propria barra de atalhos/ajuda.
-  // A bridge fornece apenas o modal guiado (#fz-guide-overlay) acionado por F1 ou [data-fz-help].
-  const overlay = document.createElement('div');
-  overlay.id = 'fz-guide-overlay';
-  overlay.hidden = true;
-  overlay.innerHTML = `
-    <div id="fz-guide-backdrop"></div>
-    <div id="fz-guide-spotlight" hidden></div>
-    <div id="fz-guide-card" role="dialog" aria-modal="true">
-      <div class="fz-g-head">
-        <span class="fz-g-kicker" id="fz-g-kicker">${uiStr().how} · ${guide.name}</span>
-        <span class="fz-g-counter" id="fz-g-counter">1 ${uiStr().of} ${guide.steps.length}</span>
-      </div>
-      <h2 class="fz-g-title" id="fz-g-title"></h2>
-      <p class="fz-g-text" id="fz-g-text"></p>
-      <div class="fz-g-keys" id="fz-g-keys" hidden></div>
-      <div class="fz-g-dots" id="fz-g-dots"></div>
-      <div class="fz-g-foot">
-        <button type="button" class="fz-g-btn" id="fz-g-close"><kbd>ESC</kbd><span id="fz-g-close-lbl">${uiStr().exit}</span></button>
-        <div class="fz-g-actions">
-          <button type="button" class="fz-g-btn" id="fz-g-prev"><span id="fz-g-prev-lbl">${uiStr().back}</span></button>
-          <button type="button" class="fz-g-btn primary" id="fz-g-next"><kbd>ENTER</kbd><span id="fz-g-next-lbl">${uiStr().next}</span></button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  function applyGuideLocale(code) {
-    const norm = GUIDE_LANG_ALIAS[String(code || '').toLowerCase()];
-    if (!norm) return;
-    activeLang = norm;
-    try { localStorage.setItem('framezero_locale', norm); } catch {}
-    const u = uiStr();
-    const kLbl = overlay.querySelector('#fz-g-kicker'); if (kLbl) kLbl.textContent = `${u.how} · ${guide.name}`;
-    const cLbl = overlay.querySelector('#fz-g-close-lbl'); if (cLbl) cLbl.textContent = u.exit;
-    const pLbl = overlay.querySelector('#fz-g-prev-lbl'); if (pLbl) pLbl.textContent = u.back;
-    if (isOpen) renderStep();
+  // Painel aberto agora: ignora HUDs e avisos, que não recebem o mouse
+  function panel() {
+    const own = GUIDES[name], ids = own && !Array.isArray(own) ? Object.keys(own) : null;
+    return [...document.querySelectorAll('.fzk:not([hidden])')].find((e) => e !== box && e.id !== 'fzk-toast' && !e.classList.contains('ask') && (!ids || ids.includes(e.id)) && getComputedStyle(e).pointerEvents !== 'none' && e.childElementCount);
   }
-
-  function mount() {
-    if (!document.body) return;
-    document.body.appendChild(overlay);
-    syncVisibility();
+  function draw() {
+    const w = WORDS[lang], [title, text, keys, part] = steps[at], end = at === steps.length - 1;
+    // Escurece a tela e deixa um recorte claro na parte explicada
+    const spot = part && panel()?.querySelector(part), r = spot?.getBoundingClientRect(), round = spot && getComputedStyle(spot).borderRadius;
+    const shade = `<div data-a="close" style="position:fixed;inset:0;overflow:hidden;pointer-events:auto;${r ? '' : 'background:#000b'}">${r ? `<i style="position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${round};box-shadow:0 0 0 9999px #000b"></i>` : ''}</div>`;
+    box.innerHTML = shade + pos(856, 342, 445, brand(`${w[0]}  /  ${FZK.esc(document.title.split('·').pop().trim())}`) + line(h(title), tag(`${FZK.num(at + 1)} / ${FZK.num(steps.length)}`, true)) + space + p(text) + (keys ? space + hints(keys) : '') + rule +
+      line(hints('Esc ' + w[1]), row(at ? btn(w[2], '', '', A('back')) : '', main(end ? w[4] : w[3], '_Enter', A('next')))), 'frame', 'z-index:1;pointer-events:auto');
   }
-
-  let isOpen = false;
-  let stepIdx = 0;
-
-  function isUiVisible() {
-    if (!guide.visibleSel) return true;
-    const sels = guide.visibleSel.split(',');
-    for (const raw of sels) {
-      const el = document.querySelector(raw.trim());
-      if (el) {
-        const cs = getComputedStyle(el);
-        if (cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.01) {
-          const r = el.getBoundingClientRect();
-          if (r.width > 20 && r.height > 20) return true;
-        }
-      }
-    }
-    return false;
+  function open() {
+    const e = panel(); if (!e) return;
+    const own = GUIDES[name], w = WORDS[lang]; steps = (Array.isArray(own) ? own : own?.[e.id]) || [[w[5], w[6]]]; at = 0;
+    if (!box) { box = document.createElement('section'); box.id = 'fz-guide'; box.className = 'fzk screen-guide'; box.style.zIndex = 2147483000; box.setAttribute('role', 'dialog'); on(box, { close, next, back }); }
+    document.body.append(box); draw();
   }
+  function close() { steps = null; box?.remove(); }
+  function next() { if (at >= steps.length - 1) return close(); at++; draw(); }
+  function back() { if (at) { at--; draw(); } }
+  // O jogo também avisa do F1 por mensagem: as duas chegadas contam como uma
+  function toggle() { const now = Date.now(); if (now - last < 240 || (!steps && !panel())) return; last = now; steps ? close() : open(); }
 
-  let lastVisState = false;
-  function syncVisibility() {
-    const vis = isUiVisible();
-    if (vis && !lastVisState) {
-      try { window.focus(); } catch {}
-    }
-    lastVisState = vis;
-    if (!vis && isOpen) closeTutorial();
-  }
-
-  function findTarget(sel) {
-    if (!sel) return null;
-    for (const part of sel.split(',')) {
-      const el = document.querySelector(part.trim());
-      if (el) {
-        const r = el.getBoundingClientRect();
-        if (r.width > 12 && r.height > 12) return el;
-      }
-    }
-    return null;
-  }
-
-  function positionCard(rect) {
-    const card = overlay.querySelector('#fz-guide-card');
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const cw = Math.min(440, vw - 40);
-    const ch = card.offsetHeight || 240;
-    if (!rect) {
-      card.style.left = Math.round((vw - cw) / 2) + 'px';
-      card.style.top = Math.round((vh - ch) / 2) + 'px';
-      return;
-    }
-    let left = rect.right + 20;
-    let top = rect.top;
-    if (left + cw > vw - 20) left = rect.left - cw - 20;
-    if (left < 20) {
-      left = Math.max(20, Math.min(vw - cw - 20, rect.left + (rect.width - cw) / 2));
-      top = rect.bottom + 18;
-      if (top + ch > vh - 68) top = Math.max(20, rect.top - ch - 18);
-    }
-    top = Math.max(20, Math.min(vh - ch - 68, top));
-    card.style.left = Math.round(left) + 'px';
-    card.style.top = Math.round(top) + 'px';
-  }
-
-  function renderStep() {
-    const step = guide.steps[stepIdx] || guide.steps[0];
-    const total = guide.steps.length;
-    overlay.querySelector('#fz-g-counter').textContent = `${stepIdx + 1} ${uiStr().of} ${total}`;
-    overlay.querySelector('#fz-g-title').textContent = step.title;
-    overlay.querySelector('#fz-g-text').textContent = step.text;
-
-    const keysBox = overlay.querySelector('#fz-g-keys');
-    if (Array.isArray(step.keys) && step.keys.length) {
-      keysBox.hidden = false;
-      keysBox.innerHTML = step.keys.map(([k, lbl]) => `<span class="fz-g-chip"><kbd>${k}</kbd>${lbl}</span>`).join('');
-    } else {
-      keysBox.hidden = true;
-      keysBox.innerHTML = '';
-    }
-
-    const dotsBox = overlay.querySelector('#fz-g-dots');
-    dotsBox.innerHTML = guide.steps.map((_, i) =>
-      `<span class="fz-g-dot ${i < stepIdx ? 'done' : i === stepIdx ? 'on' : ''}"></span>`
-    ).join('');
-
-    overlay.querySelector('#fz-g-prev').disabled = stepIdx === 0;
-    overlay.querySelector('#fz-g-next-lbl').textContent = stepIdx >= total - 1 ? uiStr().gotit : uiStr().next;
-
-    const spot = overlay.querySelector('#fz-guide-spotlight');
-    const backdrop = overlay.querySelector('#fz-guide-backdrop');
-    const targetEl = findTarget(step.target);
-    if (targetEl) {
-      const r = targetEl.getBoundingClientRect();
-      const pad = 8;
-      spot.hidden = false;
-      backdrop.style.opacity = '0';
-      spot.style.left = Math.max(4, r.left - pad) + 'px';
-      spot.style.top = Math.max(4, r.top - pad) + 'px';
-      spot.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + 'px';
-      spot.style.height = Math.min(window.innerHeight - 8, r.height + pad * 2) + 'px';
-      positionCard(r);
-    } else {
-      spot.hidden = true;
-      backdrop.style.opacity = '1';
-      positionCard(null);
-    }
-  }
-
-  function openTutorial() {
-    if (!isUiVisible()) return;
-    isOpen = true;
-    stepIdx = 0;
-    overlay.hidden = false;
-    renderStep();
-  }
-
-  function closeTutorial() {
-    isOpen = false;
-    overlay.hidden = true;
-  }
-
-  function nextStep() {
-    if (stepIdx >= guide.steps.length - 1) return closeTutorial();
-    stepIdx++;
-    renderStep();
-  }
-
-  function prevStep() {
-    if (stepIdx > 0) { stepIdx--; renderStep(); }
-  }
-
-  document.addEventListener('click', (e) => {
-    const trigger = e.target && e.target.closest && e.target.closest('[data-fz-help]');
-    if (trigger) {
-      e.stopPropagation();
-      isOpen ? closeTutorial() : openTutorial();
-    }
-  });
-  overlay.addEventListener('click', (e) => {
-    if (e.target.closest('#fz-g-close') || e.target.id === 'fz-guide-backdrop') return closeTutorial();
-    if (e.target.closest('#fz-g-next')) return nextStep();
-    if (e.target.closest('#fz-g-prev')) return prevStep();
-  });
-
-  let lastF1Toggle = 0;
-  let f1KeydownSeen = false;
-
-  function isF1Event(e) {
-    if (!e) return false;
-    const k = String(e.key || '').toUpperCase();
-    const c = String(e.code || '').toUpperCase();
-    return k === 'F1' || c === 'F1' || e.keyCode === 112 || e.which === 112;
-  }
-
-  function triggerGuideToggle() {
-    const now = Date.now();
-    if (now - lastF1Toggle < 240) return;
-    if (!isOpen && !isUiVisible()) return;
-    lastF1Toggle = now;
-    isOpen ? closeTutorial() : openTutorial();
-  }
-
-  function handleKeyDown(e) {
-    if (isF1Event(e)) {
-      if (isUiVisible() || isOpen) {
-        f1KeydownSeen = true;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        triggerGuideToggle();
-      }
-      return;
-    }
-    if (!isOpen) return;
-    if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); e.stopImmediatePropagation(); closeTutorial(); }
-    else if (e.key === 'Enter' || e.key === 'ArrowRight' || e.keyCode === 13 || e.keyCode === 39) { e.preventDefault(); e.stopImmediatePropagation(); nextStep(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.keyCode === 37 || e.keyCode === 8) { e.preventDefault(); e.stopImmediatePropagation(); prevStep(); }
-  }
-
-  function handleKeyUp(e) {
-    if (!isF1Event(e)) return;
-    if (f1KeydownSeen) {
-      f1KeydownSeen = false;
-      return;
-    }
-    if (isUiVisible() || isOpen) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      triggerGuideToggle();
-    }
-  }
-
-  window.addEventListener('keydown', handleKeyDown, true);
-  window.addEventListener('keyup', handleKeyUp, true);
-  window.addEventListener('help', (e) => {
-    if (isUiVisible() || isOpen) {
-      e.preventDefault();
-      triggerGuideToggle();
-    }
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-fz-help]')) { e.stopPropagation(); toggle(); } });
+  addEventListener('keydown', (e) => {
+    const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (e.key === 'F1') { if (steps || panel()) { stop(); toggle(); } return; }
+    if (!steps) return;
+    if (e.key === 'Escape') { stop(); close(); } else if (e.key === 'Enter' || e.key === 'ArrowRight') { stop(); next(); } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { stop(); back(); }
   }, true);
-
-  window.addEventListener('resize', () => { if (isOpen) renderStep(); });
-
-  // Observer leve com debounce para sincronizar visibilidade sem rAF ocioso
-  let syncTimer = 0;
-  function scheduleSync() {
-    if (syncTimer) return;
-    syncTimer = setTimeout(() => { syncTimer = 0; syncVisibility(); }, 80);
-  }
-
-  const mo = new MutationObserver(scheduleSync);
-  window.addEventListener('message', (e) => {
-    if (e && e.data && typeof e.data === 'object') {
-      if (e.data.locale) applyGuideLocale(e.data.locale);
-      if (e.data.action === 'fz:toggleGuide' || e.data.action === 'toggleGuide') {
-        triggerGuideToggle();
-        return;
-      }
-    }
-    scheduleSync();
+  addEventListener('help', (e) => e.preventDefault(), true);
+  addEventListener('message', ({ data }) => {
+    if (!data || typeof data !== 'object') return;
+    if (data.locale) { setLang(data.locale); try { localStorage.setItem('framezero_locale', lang); } catch {} }
+    if (data.action === 'fz:toggleGuide' || data.action === 'toggleGuide') return toggle();
+    if (steps) setTimeout(() => { if (steps && !panel()) close(); }, 80);
   });
-
-  function start() {
-    mount();
-    if (document.body) {
-      mo.observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ['hidden', 'class', 'style'] });
-    }
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-
-  window.FramezeroGuide = { open: openTutorial, close: closeTutorial, sync: syncVisibility };
+  window.FramezeroGuide = { open, close, sync() { if (steps && !panel()) close(); } };
 })();
