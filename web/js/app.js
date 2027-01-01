@@ -1,92 +1,46 @@
-const RESOURCE = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'framezero_bridge';
-const $ = (id) => document.getElementById(id);
+'use strict';
+/*
+    FRAMEZERO · BRIDGE
+    [PT] Perguntas, pedidos, progresso, dica de tecla e avisos usados pelas resources. Visual: fz_kit (bridge).
+    [EN] Prompts, requests, progress, key tips and notices used by the resources. Look: fz_kit (bridge).
+*/
+const { el, pos, win, titleOf, space, rule, pair, btn, main, field, input, row, line, token, flex, f, mi, p, hints, key, bar, esc, A, on, post } = FZK;
+const $ = (id) => document.getElementById(id), ask = $('prompt');
+$('hints').innerHTML = '<div id="request" hidden></div>' + pos(570, 742, 460, line(f('<span id="doing"></span>', 20), row(f('<span id="percent"></span>', 20), hints('Esc Cancelar'))) + el('', bar(0, false, ' id="done"'), 'margin-top:10px'), '', '', ' id="working" hidden') + '<div id="tip" hidden></div>' + pos(600, 620, 400, '', '', 'transform:translateY(-100%)', ' id="toasts"');
 
-const post = (name, data = {}) =>
-  fetch(`https://${RESOURCE}/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(() => {});
-
-function openPrompt({ title, placeholder, strings }) {
-  $('prompt-title').textContent = title || strings.promptTitle;
-  $('prompt-input').value = '';
-  $('prompt-input').placeholder = placeholder || '';
-  $('prompt-confirm').textContent = strings.confirm;
-  $('prompt-cancel').textContent = strings.cancel;
-  $('prompt').classList.remove('hidden');
-  setTimeout(() => $('prompt-input').focus(), 30);
+// Pergunta com resposta escrita
+const submit = () => post('prompt:submit', { value: $('answer').value }), cancel = () => post('prompt:cancel');
+function openPrompt({ title, placeholder, strings = {} }) {
+  ask.innerHTML = win(titleOf(title || strings.promptTitle), null, space + field(input('answer', placeholder || '', 'maxlength="255"'), /ve[ií]culo|carro|vehicle/i.test(title || '') ? 'car' : 'keyboard', '', /nome|name/i.test(title || '') ? 'Nome de exibição' : 'Resposta') + rule + pair(btn(esc(strings.cancel || 'Cancelar'), '', '', A('close')), main(esc(strings.confirm || 'Confirmar'), 'ok', A('yes'))), 552, '', /nome|name/i.test(title || '') ? 'Personalização' : 'Informação');
+  ask.hidden = false; setTimeout(() => $('answer')?.focus(), 30);
 }
-const closePrompt = () => $('prompt').classList.add('hidden');
+on(ask, { close: cancel, yes: submit });
+addEventListener('keydown', (e) => { if (ask.hidden) return; if (e.key === 'Enter' && e.target.id === 'answer') { e.preventDefault(); submit(); } else if (e.key === 'Escape') { e.preventDefault(); cancel(); } });
 
-$('prompt-confirm').onclick = () => post('prompt:submit', { value: $('prompt-input').value });
-$('prompt-cancel').onclick = () => post('prompt:cancel');
-$('prompt-input').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') post('prompt:submit', { value: $('prompt-input').value });
-  if (e.key === 'Escape') post('prompt:cancel');
-});
-
-let requestTimer;
-function openRequest({ message, timeout, strings }) {
-  $('request-title').textContent = strings.requestTitle;
-  $('request-message').textContent = message;
-  $('key-accept').textContent = strings.acceptKey;
-  $('key-decline').textContent = strings.declineKey;
-  $('label-accept').textContent = strings.accept;
-  $('label-decline').textContent = strings.decline;
-  const bar = $('request-bar');
-  bar.style.transition = 'none';
-  bar.style.width = '100%';
-  $('request').classList.remove('hidden');
-  requestAnimationFrame(() => {
-    bar.style.transition = `width ${timeout || 30000}ms linear`;
-    bar.style.width = '0%';
-  });
+// Pedido de outro jogador: aceita ou recusa pelas teclas do jogo
+function openRequest({ message, timeout, strings = {} }) {
+  $('request').innerHTML = pos(1143, 252, 406, el('notice', row(token('user'), flex(f(esc(strings.requestTitle || 'Pedido'), 20) + p(esc(message)))) + space + row(key(esc(strings.acceptKey)), mi(esc(strings.accept)), key(esc(strings.declineKey)), mi(esc(strings.decline))) + bar(100, false, ' id="timer"')));
+  $('request').hidden = false;
+  const t = $('timer'); t.getBoundingClientRect(); t.style.transitionDuration = `${timeout || 30000}ms`; t.style.width = '0%';
 }
-const closeRequest = () => {
-  clearTimeout(requestTimer);
-  $('request').classList.add('hidden');
-};
 
-let progressFrame;
+// Progresso de uma ação
+let frame = 0, hide = 0;
 function startProgress({ label, duration }) {
-  const box = $('progress');
-  box.classList.remove('hidden', 'cancelled');
-  $('progress-label').textContent = label;
-  const start = performance.now();
-  cancelAnimationFrame(progressFrame);
-  const tick = (now) => {
-    const pct = Math.min(100, ((now - start) / duration) * 100);
-    $('progress-bar').style.width = `${pct}%`;
-    $('progress-pct').textContent = `${Math.floor(pct)}%`;
-    if (pct < 100) progressFrame = requestAnimationFrame(tick);
-  };
-  progressFrame = requestAnimationFrame(tick);
+  const box = $('working'), start = performance.now(); clearTimeout(hide); cancelAnimationFrame(frame);
+  box.hidden = false; box.classList.remove('cancelled'); $('doing').textContent = label;
+  const tick = (now) => { const v = Math.max(0, Math.min(100, ((now - start) / duration) * 100)); $('done').style.width = `${v}%`; $('percent').textContent = `${Math.floor(v)}%`; if (v < 100) frame = requestAnimationFrame(tick); };
+  frame = requestAnimationFrame(tick);
 }
-function stopProgress({ cancelled }) {
-  cancelAnimationFrame(progressFrame);
-  const box = $('progress');
-  if (cancelled) box.classList.add('cancelled');
-  setTimeout(() => box.classList.add('hidden'), cancelled ? 600 : 150);
-}
+function stopProgress({ cancelled }) { cancelAnimationFrame(frame); $('working').classList.toggle('cancelled', !!cancelled); hide = setTimeout(() => { $('working').hidden = true; }, cancelled ? 600 : 150); }
 
+// Dica fixa, como "[E] Abrir loja": a tecla entre colchetes vira uma tecla desenhada
+function showText(text) { const m = /^\s*\[([^\]]{1,10})\]\s*(.*)$/s.exec(text || ''); $('tip').innerHTML = pos(48, 428, 420, `<span class="targetname" style="display:inline-flex">${m ? key(esc(m[1])) : ''}${f(esc(m ? m[2] : text), 18)}</span>`); $('tip').hidden = false; }
+const KINDS = { success: 'ok', error: 'warn', warning: 'warn' };
 function notify({ kind, message, duration }) {
-  const el = document.createElement('div');
-  el.className = `fz-toast ${kind || 'info'}`;
-  el.textContent = message;
-  $('notify').appendChild(el);
-  setTimeout(() => {
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 260);
-  }, duration || 5000);
+  const e = document.createElement('div');
+  e.className = 'notice'; e.innerHTML = row(token(KINDS[kind] || 'info'), flex(p(esc(message)))); $('toasts').append(e);
+  setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 260); }, duration || 5000);
 }
-
-window.addEventListener('message', ({ data }) => {
-  switch (data.action) {
-    case 'prompt:open': return openPrompt(data);
-    case 'prompt:close': return closePrompt();
-    case 'request:open': return openRequest(data);
-    case 'request:close': return closeRequest();
-    case 'progress:start': return startProgress(data);
-    case 'progress:stop': return stopProgress(data);
-    case 'text:show': $('text').textContent = data.text; return $('text').classList.remove('hidden');
-    case 'text:hide': return $('text').classList.add('hidden');
-    case 'notify': return notify(data);
-  }
-});
+const handle = { 'prompt:open': openPrompt, 'prompt:close': () => { ask.hidden = true; }, 'request:open': openRequest, 'request:close': () => { $('request').hidden = true; }, 'progress:start': startProgress, 'progress:stop': stopProgress, 'text:show': (d) => showText(d.text), 'text:hide': () => { $('tip').hidden = true; }, notify };
+addEventListener('message', ({ data }) => { if (data && Object.hasOwn(handle, data.action)) handle[data.action](data); });
