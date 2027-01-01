@@ -1,7 +1,9 @@
--- ============================================================================
--- FRAMEZERO BRIDGE v2.1 — DADOS OFICIAIS DE LEONIDA (GTA VI)
--- 112 Landmarks reais · 6 Hospitais nomeados · 45 Climas nativos GTA VI
--- ============================================================================
+--[[
+    FRAMEZERO BRIDGE - DADOS DE LEONIDA / LEONIDA DATA
+
+    [PT] Hospitais (6), climas (45) e pontos do mapa (112) de Leonida.
+    [EN] Hospitals (6), weathers (45) and map landmarks (112) of Leonida.
+]]
 framezero = framezero or {}
 
 framezero.LeonidaData = {
