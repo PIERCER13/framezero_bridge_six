@@ -1,10 +1,11 @@
 --[[
-    FRAMEZERO BRIDGE - PLATAFORMA VI:MP (GTA VI · vimp.app / github.com/VI-MP/VI-MP)
+    FRAMEZERO BRIDGE - PLATAFORMA VI:MP / VI:MP PLATFORM
 
-    [PT] Adaptador nativo VI:MP para servidores sem framework externo. Usa license/vimp/uid,
-         VimpAllowTeleport, ACE permissions, SQLite/KVP e notificacoes unificadas.
+    [PT] Usado no VI:MP quando não há framework. Identifica por license/vimp/uid, usa as permissões ACE
+         e guarda o dinheiro no KVP do servidor.
+    [EN] Used on VI:MP when there is no framework. Identifies by license/vimp/uid, uses ACE permissions
+         and keeps the money in the server KVP.
 ]]
-
 local function getKvpKey(id, kind)
     return ("fz_vimp:%s:%s"):format(tostring(id), tostring(kind))
 end
