@@ -175,6 +175,17 @@
 ---@field SpawnShell fun(model: string|number, coords: vector3, heading?: number): number|nil, number|nil
 ---@field EnterShell fun(shell: number, offset?: vector3): boolean
 ---@field RemoveShell fun(shell: number): boolean
+-- Celular / Phone
+---@field GetActivePhone fun(): string|nil
+---@field IsPhoneOpen fun(): boolean
+---@field OpenPhone fun(): boolean
+---@field ClosePhone fun(): boolean
+---@field RegisterPhoneApp fun(phone: "auto"|string, spec: { id: string, name: string, uiPath?: string, iconPath?: string, command?: string, onOpen?: fun() }): boolean, any
+---@field UnregisterPhoneApp fun(phone: "auto"|string, appId: string): boolean
+-- Target
+---@field AddSphere fun(id: string, coords: vector3|table, radius: number, options: table[]): boolean
+---@field AddModel fun(id: string, models: any, options: table[]): boolean
+---@field RemoveTarget fun(id: string): nil
 
 ---@type FramezeroAPI
 framezero = framezero
