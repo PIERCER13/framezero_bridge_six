@@ -1,6 +1,10 @@
 --[[
-    FRAMEZERO BRIDGE - DETECÇÃO MULTI-PLATAFORMA GTA VI
-    4 plataformas: ZexM · AmericasM (ASX) · VI:MP 0.4+ · FasterMP (XEL) · Standalone
+    FRAMEZERO BRIDGE - PLATAFORMAS DE GTA VI / GTA VI PLATFORMS
+
+    [PT] Descobre em qual plataforma o servidor roda (ZexM, AmericasM, VI:MP, FasterMP ou standalone) e
+         usa a função nativa certa para teleporte, clima, hora e PvP.
+    [EN] Finds out which platform the server runs on (ZexM, AmericasM, VI:MP, FasterMP or standalone) and
+         uses the right native function for teleport, weather, time and PvP.
 ]]
 framezero = framezero or {}
 
@@ -55,35 +59,32 @@ if not framezero.IsServer then
     end)
 end
 
+-- Avisa o anticheat da plataforma (e o framezero_shield) que este teleporte é do servidor.
+-- Tells the platform anticheat (and framezero_shield) that this teleport comes from the server.
 function framezero.AllowTeleport(src, x, y, z, durationMs)
     if not framezero.IsServer then return false end
-    local plat=framezero.GetPlatform()
-    local ms=math.max(1000,math.min(60000,tonumber(durationMs) or 10000))
-    src,x,y,z=tonumber(src),tonumber(x),tonumber(y),tonumber(z)
+    local ms = math.max(1000, math.min(60000, tonumber(durationMs) or 10000))
+    src, x, y, z = tonumber(src), tonumber(x), tonumber(y), tonumber(z)
     if not src or not x or not y or not z then return false end
-    local ok,accepted=true,true
-    if plat=='zexm' then
-        local zex=ZexM or SixM
-        if not zex or type(zex.AllowPlayerTeleport)~='function' then return false end
-        ok,accepted=pcall(zex.AllowPlayerTeleport,src,x,y,z)
-    elseif plat=='vimp' then
-        ok,accepted=pcall(VimpAllowTeleport,src,ms)
+
+    local platform = framezero.GetPlatform()
+    local ok, accepted = true, true
+    if platform == "zexm" then
+        local zex = ZexM or SixM
+        if type(zex) ~= "table" or type(zex.AllowPlayerTeleport) ~= "function" then return false end
+        ok, accepted = pcall(zex.AllowPlayerTeleport, src, x, y, z)
+    elseif platform == "vimp" and type(VimpAllowTeleport) == "function" then
+        ok, accepted = pcall(VimpAllowTeleport, src, ms)
     end
-    if not ok or accepted==false then return false end
-    if GetResourceState('framezero_shield')=='started' then
-        local worked,res=pcall(function()
-            return exports.framezero_shield:AllowTemporary(src,math.ceil(ms/1000),'move',{x=x,y=y,z=z})
+    if not ok or accepted == false then return false end
+
+    if GetResourceState("framezero_shield") == "started" then
+        local worked, granted = pcall(function()
+            return exports.framezero_shield:AllowTemporary(src, math.ceil(ms / 1000), "move", { x = x, y = y, z = z })
         end)
-        return worked and res==true
+        return worked and granted == true
     end
     return true
-end
-
-if framezero.IsServer then
-    exports('AllowTeleport',function(...)
-        if not framezero.IsAllowedResource or not framezero.IsAllowedResource() then return false end
-        return framezero.AllowTeleport(...)
-    end)
 end
 
 function framezero.SetWorldWeather(weather, transitionSec)
@@ -95,6 +96,8 @@ function framezero.SetWorldWeather(weather, transitionSec)
         if type(zex) == "table" and type(zex.SetWorldWeather) == "function" then
             return pcall(zex.SetWorldWeather, weather, tonumber(transitionSec) or 10)
         end
+    elseif plat == "americasm" and type(SetWorldWeather) == "function" then
+        return pcall(SetWorldWeather, weather, tonumber(transitionSec) or 10)
     elseif plat == "vimp" and type(SetConvar) == "function" then
         return pcall(SetConvar, "vimp_weather", weather)
     end
@@ -111,6 +114,8 @@ function framezero.SetWorldTime(hour, minute)
         if type(zex) == "table" and type(zex.SetWorldTime) == "function" then
             return pcall(zex.SetWorldTime, h, m)
         end
+    elseif plat == "americasm" and type(SetWorldTime) == "function" then
+        return pcall(SetWorldTime, h, m)
     elseif plat == "vimp" and type(SetConvar) == "function" then
         return pcall(SetConvar, "vimp_time", ("%02d:%02d"):format(h, m))
     end
