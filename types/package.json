@@ -1,6 +1,6 @@
 {
   "name": "@framezero/bridge-types",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Official TypeScript / TypeScript-to-Lua (TSTL) type definitions for framezero_bridge (GTA VI Multi-Platform)",
   "types": "index.d.ts",
   "license": "SEE LICENSE IN ../LICENSE.md",
