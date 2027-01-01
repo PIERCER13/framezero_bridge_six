@@ -1,10 +1,11 @@
 --[[
-    FRAMEZERO BRIDGE - PLATAFORMA AMERICASM 6.2 (GTA VI · americasm.tech)
+    FRAMEZERO BRIDGE - PLATAFORMA AMERICASM / AMERICASM PLATFORM
 
-    [PT] Adaptador nativo AmericasM para servidores sem framework externo.
-         Usa GetPlayerIdentifierByType(src, 'cta'/'asm'), NotifyPlayer nativo e KVP persistente.
+    [PT] Usado no AmericasM quando não há framework. Identifica por cta/asm, usa as permissões ACE,
+         o aviso nativo NotifyPlayer e guarda o dinheiro no KVP do servidor.
+    [EN] Used on AmericasM when there is no framework. Identifies by cta/asm, uses ACE permissions,
+         the native NotifyPlayer and keeps the money in the server KVP.
 ]]
-
 local function kvpKey(id, kind)
     return ("fz_am:%s:%s"):format(tostring(id), tostring(kind))
 end
@@ -92,6 +93,10 @@ framezero.RegisterAdapter("framework", "americasm", {
         local amt = tonumber(amount) or 0
         if cur < amt then return false end
         return writeMoney(id, acc, cur - amt)
+    end,
+
+    revive = function(src, health)
+        return type(RevivePlayer) == "function" and RevivePlayer(src, (tonumber(health) or 200) + 0.0) == true
     end,
 
     notify = function(src, kind, message, duration)
