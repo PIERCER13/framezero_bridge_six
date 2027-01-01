@@ -1,5 +1,5 @@
 --[[
-    FRAMEZERO BRIDGE - FRAMEWORK QBCORE / QBOX / QBCORE / QBOX FRAMEWORK
+    FRAMEZERO BRIDGE - FRAMEWORK QBCORE E QBOX / QBCORE & QBOX FRAMEWORK
 
     [PT] Adaptador do qb-core e do qbx_core.
     [EN] Adapter for qb-core and qbx_core.
@@ -9,6 +9,15 @@ local function build(name, priority, resource, getCore)
 
     local function player(src)
         return Core and Core.Functions.GetPlayer(src)
+    end
+
+    local function meta(src)
+        local p = player(src)
+        return p and p.PlayerData.metadata or nil
+    end
+
+    local function jobTable()
+        return Core.Shared and Core.Shared.Jobs or {}
     end
 
     local adapter = {
@@ -84,6 +93,100 @@ local function build(name, priority, resource, getCore)
             }
         end,
 
+        setDuty = function(src, onDuty)
+            local p = player(src)
+            if not p then return false end
+            p.Functions.SetJobDuty(onDuty)
+            return true
+        end,
+
+        setJob = function(src, job, grade)
+            local p = player(src)
+            return p ~= nil and p.Functions.SetJob(job, grade) == true
+        end,
+
+        setJobById = function(id, job, grade)
+            if not framezero.DB.TableExists("players") then return false end
+            local def = jobTable()[job]
+            local g = def and def.grades and (def.grades[tostring(grade)] or def.grades[grade]) or {}
+            local row = {
+                name = job, label = def and def.label or job, payment = g.payment or 0, onduty = false,
+                isboss = g.isboss == true, grade = { name = g.name or tostring(grade), level = grade },
+            }
+            local rows = framezero.DB.Execute("UPDATE `players` SET `job` = ? WHERE `citizenid` = ?", { json.encode(row), id })
+            return (tonumber(rows) or 0) > 0
+        end,
+
+        getJobDefinition = function(job)
+            local def = jobTable()[job]
+            if not def then return nil end
+            local grades = {}
+            for k, g in pairs(def.grades or {}) do
+                local n = tonumber(k)
+                if n then grades[n] = { name = g.name or tostring(n), isboss = g.isboss == true } end
+            end
+            return { name = job, label = def.label or job, grades = grades }
+        end,
+
+        getAllJobs = function()
+            local out = {}
+            for job, def in pairs(jobTable()) do
+                local boss = false
+                for _, g in pairs(def.grades or {}) do boss = boss or g.isboss == true end
+                out[#out + 1] = { name = job, label = def.label or job, boss = boss }
+            end
+            return out
+        end,
+
+        -- Membros que não estão no servidor: { cid, name, grade } / Members who are offline: { cid, name, grade }
+        getOfflineMembers = function(job)
+            local out = {}
+            if not framezero.DB.TableExists("players") then return out end
+            for _, r in ipairs(framezero.DB.Query("SELECT citizenid, charinfo, job FROM `players` WHERE JSON_UNQUOTE(JSON_EXTRACT(job, '$.name')) = ?", { job }) or {}) do
+                local data, info = framezero.DecodeJson(r.job) or {}, framezero.DecodeJson(r.charinfo) or {}
+                out[#out + 1] = {
+                    cid = tostring(r.citizenid), grade = tonumber(data.grade and data.grade.level) or 0,
+                    name = framezero.Trim((info.firstname or "") .. " " .. (info.lastname or "")),
+                }
+            end
+            return out
+        end,
+
+        getGender = function(src)
+            local p = player(src)
+            local info = p and p.PlayerData.charinfo
+            return info and info.gender ~= 0 and info.gender ~= nil and "Female" or "Male"
+        end,
+
+        isDead = function(src)
+            local data = meta(src)
+            return data ~= nil and (data.isdead == true or data.inlaststand == true)
+        end,
+
+        getNeeds = function(src)
+            local data = meta(src)
+            return data and { hunger = tonumber(data.hunger), thirst = tonumber(data.thirst), stress = tonumber(data.stress) } or nil
+        end,
+
+        -- Valores positivos dão mais fome e sede / Positive values add hunger and thirst
+        varyNeeds = function(src, hunger, thirst)
+            local p = player(src)
+            if not p then return false end
+            local function left(name, value)
+                return math.max(0, math.min(100, (tonumber(p.PlayerData.metadata[name]) or 100) - value))
+            end
+            local food, water = left("hunger", hunger), left("thirst", thirst)
+            p.Functions.SetMetaData("hunger", food)
+            p.Functions.SetMetaData("thirst", water)
+            TriggerClientEvent("hud:client:UpdateNeeds", src, food, water)
+            return true
+        end,
+
+        registerUsableItem = function(item, cb)
+            Core.Functions.CreateUseableItem(item, function(src, data) cb(src, data) end)
+            return true
+        end,
+
         -- Dinheiro / Money
         getMoney = function(src, acc)
             local p = player(src)
@@ -154,6 +257,38 @@ local function build(name, priority, resource, getCore)
             return list
         end,
 
+        getSlots = function(src)
+            local p = player(src)
+            return framezero.NormalizeSlots(p and p.PlayerData.items)
+        end,
+
+        addToSlot = function(src, item, amount, metadata, slot)
+            local p = player(src)
+            return p ~= nil and p.Functions.AddItem(item, amount, tonumber(slot), metadata) == true
+        end,
+
+        removeFromSlot = function(src, item, amount, slot)
+            local p = player(src)
+            return p ~= nil and p.Functions.RemoveItem(item, amount, tonumber(slot)) == true
+        end,
+
+        setMetadata = function(src, slot, metadata)
+            local p = player(src)
+            local items = p and p.PlayerData.items
+            local entry = items and (items[tonumber(slot)] or items[tostring(slot)])
+            if not entry then return false end
+            entry.info = metadata
+            p.Functions.SetPlayerData("items", items)
+            return true
+        end,
+
+        openStash = function(src, id, weightKg, slots)
+            exports["qb-inventory"]:OpenInventory(src, id, { maxweight = weightKg * 1000, slots = slots })
+            return true
+        end,
+
+        getItemList = function() return Core.Shared.Items or {} end,
+
         getItemLabel = function(item)
             local data = Core.Shared.Items[item]
             return data and data.label or item
@@ -183,6 +318,30 @@ local function build(name, priority, resource, getCore)
             return framezero.DB.Scalar("SELECT 1 FROM player_vehicles WHERE plate = ? LIMIT 1", { plate }) ~= nil
         end,
 
+        getVehicleOwner = function(plate)
+            return framezero.DB.Scalar("SELECT citizenid FROM player_vehicles WHERE plate = ? OR plate = ? LIMIT 1", { plate, ("%-8s"):format(plate) })
+        end,
+
+        transferVehicle = function(plate, from, to, toSrc)
+            local license = toSrc and GetPlayerIdentifierByType(toSrc, "license") or nil
+            local set, params = "`citizenid` = ?", { to }
+            if license then set, params = set .. ", `license` = ?", { to, license } end
+            for _, value in ipairs({ from, plate, ("%-8s"):format(plate) }) do params[#params + 1] = value end
+            local rows = framezero.DB.Execute(("UPDATE `player_vehicles` SET %s WHERE `citizenid` = ? AND (`plate` = ? OR `plate` = ?)"):format(set), params)
+            return (tonumber(rows) or 0) > 0
+        end,
+
+        getPlayerVehicles = function(_, id)
+            local list = {}
+            for _, row in ipairs(framezero.DB.Query("SELECT * FROM player_vehicles WHERE citizenid = ?", { id }) or {}) do
+                list[#list + 1] = {
+                    plate = tostring(row.plate), model = tostring(row.vehicle), props = framezero.DecodeJson(row.mods) or {},
+                    garage = row.garage, stored = tonumber(row.state) == 1,
+                }
+            end
+            return list
+        end,
+
         -- Interface
         notify = function(src, kind, message, duration)
             TriggerClientEvent("QBCore:Notify", src, message, kind == "info" and "primary" or kind, duration)
@@ -205,10 +364,8 @@ build("qbcore", 20, "qb-core", function()
     return core
 end)
 
--- Qbox
--- Prioridade maior: o qbx_core também responde como qb-core.
--- Qbox
--- Higher priority: qbx_core also answers as qb-core.
+-- Qbox: prioridade maior, porque o qbx_core também responde como qb-core.
+-- Qbox: higher priority: qbx_core also answers as qb-core.
 
 local qbox = build("qbox", 40, "qbx_core", function()
     -- O Qbox mantém a API do jogador do QBCore pela camada de compatibilidade (qb-core)
@@ -225,4 +382,25 @@ end
 
 qbox.notify = function(src, kind, message, duration)
     exports.qbx_core:Notify(src, message, kind, duration)
+end
+
+qbox.setJob = function(src, job, grade)
+    return qbox.setJobById(qbox.getId(src), job, grade)
+end
+
+qbox.setJobById = function(id, job, grade)
+    local ok, added = pcall(function() return exports.qbx_core:AddPlayerToJob(id, job, grade) end)
+    if not ok or added == false then return false end
+    pcall(function() exports.qbx_core:SetPlayerPrimaryJob(id, job) end)
+    return true
+end
+
+qbox.removeJob = function(id, job)
+    local ok, removed = pcall(function() return exports.qbx_core:RemovePlayerFromJob(id, job) end)
+    return ok and removed ~= false
+end
+
+qbox.registerUsableItem = function(item, cb)
+    exports.qbx_core:CreateUseableItem(item, cb)
+    return true
 end
