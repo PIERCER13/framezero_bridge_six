@@ -15,6 +15,18 @@ local function account(name)
     return ACCOUNTS[name] or name
 end
 
+local function jobTable()
+    return (ESX.GetJobs and ESX.GetJobs()) or ESX.Jobs or {}
+end
+
+-- No ESX o chefe é o grau chamado "boss" ou, sem ele, o maior grau.
+-- In ESX the boss is the grade named "boss" or, without it, the highest grade.
+local function topGrade(def)
+    local top = -1
+    for k in pairs(def and def.grades or {}) do top = math.max(top, tonumber(k) or 0) end
+    return top
+end
+
 framezero.RegisterAdapter("framework", "esx", {
     priority = 30,
 
@@ -80,6 +92,87 @@ framezero.RegisterAdapter("framework", "esx", {
             gradeLabel = p.job.grade_label,
             onDuty = p.job.onDuty ~= false,
         }
+    end,
+
+    isBoss = function(src, name)
+        local p = player(src)
+        local job = p and p.job
+        if not job or job.name ~= name then return false end
+        local top = topGrade(jobTable()[name])
+        return job.grade_name == "boss" or (top >= 0 and (tonumber(job.grade) or 0) >= top)
+    end,
+
+    setDuty = function(src, onDuty)
+        local p = player(src)
+        if not p or not p.setJobDuty then return false end
+        p.setJobDuty(onDuty)
+        return true
+    end,
+
+    setJob = function(src, name, grade)
+        local p = player(src)
+        if not p or not p.setJob then return false end
+        p.setJob(name, grade)
+        return true
+    end,
+
+    setJobById = function(id, name, grade)
+        if not framezero.DB.TableExists("users") then return false end
+        local rows = framezero.DB.Execute("UPDATE `users` SET `job` = ?, `job_grade` = ? WHERE `identifier` = ?", { name, grade, id })
+        return (tonumber(rows) or 0) > 0
+    end,
+
+    getJobDefinition = function(name)
+        local def = jobTable()[name]
+        if not def then return nil end
+        local top, grades = topGrade(def), {}
+        for k, g in pairs(def.grades or {}) do
+            local n = tonumber(k)
+            if n then grades[n] = { name = g.label or g.name or tostring(n), isboss = g.name == "boss" or n == top } end
+        end
+        return { name = name, label = def.label or name, grades = grades }
+    end,
+
+    getAllJobs = function()
+        local out = {}
+        for name, def in pairs(jobTable()) do
+            out[#out + 1] = { name = name, label = def.label or name, boss = name ~= "unemployed" }
+        end
+        return out
+    end,
+
+    -- Membros que não estão no servidor: { cid, name, grade } / Members who are offline: { cid, name, grade }
+    getOfflineMembers = function(name)
+        local out = {}
+        if not framezero.DB.TableExists("users") then return out end
+        for _, r in ipairs(framezero.DB.Query("SELECT identifier, firstname, lastname, job_grade FROM `users` WHERE `job` = ?", { name }) or {}) do
+            out[#out + 1] = {
+                cid = tostring(r.identifier), grade = tonumber(r.job_grade) or 0,
+                name = framezero.Trim((r.firstname or "") .. " " .. (r.lastname or "")),
+            }
+        end
+        return out
+    end,
+
+    getGender = function(src)
+        local p = player(src)
+        local sex = p and p.get and p.get("sex")
+        return (sex == "f" or sex == "female" or sex == 1) and "Female" or "Male"
+    end,
+
+    -- esx_status guarda a saciedade de 0 a 1000000 / esx_status keeps satiety from 0 to 1000000
+    varyNeeds = function(src, hunger, thirst)
+        for status, value in pairs({ hunger = hunger, thirst = thirst }) do
+            if value ~= 0 then
+                TriggerClientEvent(value > 0 and "esx_status:remove" or "esx_status:add", src, status, math.floor(math.abs(value) * 10000))
+            end
+        end
+        return true
+    end,
+
+    registerUsableItem = function(item, cb)
+        ESX.RegisterUsableItem(item, function(src, _, data) cb(src, data) end)
+        return true
     end,
 
     -- Dinheiro
@@ -189,6 +282,28 @@ framezero.RegisterAdapter("framework", "esx", {
 
     plateExists = function(plate)
         return framezero.DB.Scalar("SELECT 1 FROM owned_vehicles WHERE plate = ? LIMIT 1", { plate }) ~= nil
+    end,
+
+    getVehicleOwner = function(plate)
+        return framezero.DB.Scalar("SELECT owner FROM owned_vehicles WHERE plate = ? OR plate = ? LIMIT 1", { plate, ("%-8s"):format(plate) })
+    end,
+
+    transferVehicle = function(plate, from, to)
+        local rows = framezero.DB.Execute("UPDATE `owned_vehicles` SET `owner` = ? WHERE `owner` = ? AND (`plate` = ? OR `plate` = ?)",
+            { to, from, plate, ("%-8s"):format(plate) })
+        return (tonumber(rows) or 0) > 0
+    end,
+
+    getPlayerVehicles = function(_, id)
+        local list = {}
+        for _, row in ipairs(framezero.DB.Query("SELECT * FROM owned_vehicles WHERE owner = ?", { id }) or {}) do
+            local props = framezero.DecodeJson(row.vehicle) or {}
+            list[#list + 1] = {
+                plate = tostring(row.plate), model = tostring(props.model or ""), props = props,
+                garage = row.parking or row.garage, stored = row.stored == 1 or row.stored == true,
+            }
+        end
+        return list
     end,
 
     -- Interface
