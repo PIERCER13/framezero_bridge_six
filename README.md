@@ -56,6 +56,25 @@ ensure framezero_bridge
 | `config/shared.lua` | Configuration file |
 | `vimp-resource.json` | VI:MP 0.4+ resource manifest |
 
+## Interface kit
+
+Every Framezero interface shares the look served by the bridge. In your own page:
+
+```html
+<link rel="stylesheet" href="https://cfx-nui-framezero_bridge/web/fz_kit.css">
+<main id="panel" class="fzk" hidden></main>
+<script src="https://cfx-nui-framezero_bridge/web/fz_kit.js"></script>
+<script defer src="https://cfx-nui-framezero_bridge/web/fz_guide.js"></script>
+```
+
+| File | Purpose |
+|---|---|
+| `web/fz_kit.css` | Fonts, colours and components. Drawn at 1600×900 and scaled to any resolution |
+| `web/fz_kit.js` | `window.FZK`: windows, lists, buttons, fields, icons, clicks and calls to the client |
+| `web/fz_guide.js` | F1 help and the `<select>` menu. Help texts are in `GUIDES` |
+
+`framezero_template` shows a small, complete page.
+
 ## Exports
 
 ### Client
